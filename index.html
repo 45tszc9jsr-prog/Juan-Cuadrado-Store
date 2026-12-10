@@ -8,14 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0d0d0d;--line:#e4e4e4;--soft:#f4f4f2;--mut:#6b6b6b}
+:root{--ink:#1c1a17;--bg:#efebe4;--card:#e8e3da;--line:#d8d1c5;--soft:#e2dcd1;--mut:#77706a;--dark:#1f1c19;--dark2:#2b2723;--acc:#8a5a3c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;color:inherit}
 img{display:block}
-.disp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;text-transform:uppercase;letter-spacing:-.01em;line-height:.88}
+.disp{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.02}
 .cap{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .wrap{padding-left:32px;padding-right:32px}
 
@@ -27,7 +27,7 @@ img{display:block}
 @media (prefers-reduced-motion:reduce){.mq>div{animation:none}}
 
 /* header */
-header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
 .hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
 .nav{display:flex;gap:28px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .nav a{padding:22px 0;border-bottom:2px solid transparent}
@@ -36,32 +36,33 @@ header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid 
 .burger{display:none}
 
 /* hero */
-.hero{position:relative;display:grid;grid-template-columns:1.25fr 1fr 1fr;height:min(86vh,820px);background:#111}
+.hero{position:relative;display:grid;grid-template-columns:1.25fr 1fr 1fr;height:min(86vh,820px);background:var(--dark)}
 .hero>div{position:relative;overflow:hidden}
 .hero img{width:100%;height:100%;object-fit:cover}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%);pointer-events:none}
 .hero .txt{position:absolute;left:32px;right:32px;bottom:36px;color:#fff;pointer-events:none}
-.hero h1{font-size:clamp(64px,11vw,184px);margin:0}
+.hero h1{font-size:clamp(40px,5vw,76px);margin:8px 0 0}
 .hero .ctas{display:flex;gap:10px;margin-top:22px;pointer-events:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid currentColor;cursor:pointer;background:none}
-.btn.solid{background:#fff;color:var(--ink);border-color:#fff}
-.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.solid{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
 /* category tiles */
-.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:#fff}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--bg)}
 .tile{position:relative;aspect-ratio:3/4.4;overflow:hidden;background:var(--soft)}
 .tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .tile:hover img{transform:scale(1.04)}
-.tile .lb{position:absolute;left:16px;bottom:16px;right:16px;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px}
-.tile .lb b{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;font-size:clamp(28px,3vw,46px);line-height:.9;text-transform:uppercase}
-.tile .lb small{font-size:11px;font-weight:600;letter-spacing:.06em;background:#fff;padding:5px 8px}
+.tile .lb{position:absolute;left:16px;bottom:16px;right:16px;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:0}
+.tile .lb b{background:var(--bg);color:var(--ink) !important;padding:8px 12px;font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1}
+.tile .lb small{font-size:11px;font-weight:500;letter-spacing:.04em;background:var(--ink);color:var(--bg);padding:5px 12px}
 
 /* product card */
-.pc{position:relative;display:flex;flex-direction:column;background:#fff;cursor:pointer;border:0;padding:0;text-align:left;width:100%}
-.pc .im{position:relative;aspect-ratio:2/3;overflow:hidden;background:#fff}
+.pc{position:relative;display:flex;flex-direction:column;background:var(--bg);cursor:pointer;border:0;padding:0;text-align:left;width:100%}
+.pc .im{position:relative;aspect-ratio:2/3;overflow:hidden;background:var(--card)}
+.pc .im img,.tile img,.mbig img,.mth img{mix-blend-mode:multiply}
 .pc .im img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .5s}
 .pc:hover .im img{transform:scale(1.035)}
-.pc .tag{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-size:10px;font-weight:700;letter-spacing:.12em;padding:5px 8px;text-transform:uppercase}
+.pc .tag{position:absolute;top:10px;left:10px;background:var(--acc);color:#fff;font-size:10px;font-weight:700;letter-spacing:.12em;padding:5px 8px;text-transform:uppercase}
 .pc .qa{position:absolute;left:0;right:0;bottom:0;background:rgba(13,13,13,.92);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:13px;transform:translateY(100%);transition:transform .25s}
 .pc:hover .qa,.pc:focus-visible .qa{transform:none}
 .pc .meta{padding:12px 12px 22px;display:flex;flex-direction:column;gap:4px}
@@ -79,24 +80,24 @@ header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid 
 .camp .ph{position:relative;min-height:640px;overflow:hidden}
 .camp .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .camp .tx{padding:64px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.camp h2{font-size:clamp(56px,7vw,120px);margin:0}
+.camp h2{font-size:clamp(36px,3.6vw,56px);margin:0}
 
 /* catalog */
-.bar{position:sticky;top:64px;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:64px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .tabs button{flex:none;height:56px;padding:0 16px;border:0;border-bottom:2px solid transparent;background:none;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--mut)}
 .tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .tabs sup{font-weight:500;letter-spacing:0;margin-left:3px}
 .tools{display:flex;align-items:center;gap:8px}
-.chip{height:36px;padding:0 14px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.chip{height:36px;padding:0 14px;border:1px solid var(--line);background:var(--bg);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
 .chip:hover{border-color:var(--ink)}
-select.chip{appearance:none;padding-right:30px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230d0d0d' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center}
+select.chip{appearance:none;padding-right:30px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230d0d0d' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center}
 .panel{display:none;border-top:1px solid var(--line);padding:18px 32px 22px;gap:28px;flex-wrap:wrap}
 .panel.open{display:flex}
 .grp{display:flex;flex-direction:column;gap:10px;min-width:180px}
 .grp .opts{display:flex;flex-wrap:wrap;gap:6px;max-width:560px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--bg)}
 .grid.d2{grid-template-columns:repeat(2,1fr)}
 .grid.d6{grid-template-columns:repeat(6,1fr)}
 .empty{grid-column:1/-1;padding:80px 20px;text-align:center;color:var(--mut)}
@@ -106,19 +107,19 @@ select.chip{appearance:none;padding-right:30px;background:#fff url("data:image/s
 /* modal */
 #modal{position:fixed;inset:0;z-index:60;display:none;background:rgba(0,0,0,.6)}
 #modal.on{display:block}
-.mbox{position:absolute;inset:24px;max-width:1180px;margin:0 auto;background:#fff;display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden}
+.mbox{position:absolute;inset:24px;max-width:1180px;margin:0 auto;background:var(--bg);display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden}
 .mgal{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:12px;min-height:0}
 .mth{display:flex;flex-direction:column;gap:6px;overflow:auto}
-.mth button{position:relative;width:76px;height:100px;padding:0;border:1px solid var(--line);background:#fff;cursor:pointer;overflow:hidden;flex:none}
+.mth button{position:relative;width:76px;height:100px;padding:0;border:1px solid var(--line);background:var(--bg);cursor:pointer;overflow:hidden;flex:none}
 .mth button[aria-current=true]{border:2px solid var(--ink)}
 .mth img{width:100%;height:100%;object-fit:cover}
-.mbig{position:relative;background:#fff;min-height:0}
+.mbig{position:relative;background:var(--card);min-height:0}
 .mbig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .minfo{padding:48px 40px;overflow:auto;display:flex;flex-direction:column;gap:18px;border-left:1px solid var(--line)}
 
 /* stores */
 .stores{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.store{position:relative;min-height:520px;background:#1a1a1a;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;overflow:hidden}
+.store{position:relative;min-height:520px;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;overflow:hidden}
 .store .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#777;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .store>*:not(.ph){position:relative}
 
@@ -129,7 +130,7 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
  .nav{display:none}.burger{display:inline-flex}
  .hero{grid-template-columns:1fr;height:78vh}.hero>div:nth-child(n+2):not(.txt){display:none}
  .tiles{grid-template-columns:repeat(2,1fr)}.tiles .tile:last-child{grid-column:1/-1;aspect-ratio:16/10}
- .tile .lb b{font-size:30px}
+ .tile .lb b{font-size:18px}
  .rail{grid-auto-columns:46%}
  .camp{grid-template-columns:1fr}.camp .ph{min-height:420px}.camp .tx{padding:40px 20px}
  .grid,.grid.d6{grid-template-columns:repeat(2,1fr)}.grid.d2{grid-template-columns:1fr}
@@ -141,13 +142,13 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
  .stores{grid-template-columns:1fr}.store{min-height:380px}
  .bar{top:64px}
  .bar>.wrap{flex-wrap:wrap;gap:0 !important}.tabs{width:100%;border-bottom:1px solid var(--line)}.tools{width:100%;padding:8px 0}.tools select{flex:1}
- .hero h1{font-size:17vw}.hero .btn{padding:0 16px;font-size:11px}
- h2.disp{font-size:44px !important}
- .minfo h3{font-size:38px !important}
+ .hero h1{font-size:40px}.hero .btn{padding:0 16px;font-size:11px}
+ h2.disp{font-size:32px !important}
+ .minfo h3{font-size:26px !important}
 }
-#mnav{display:none;position:fixed;inset:64px 0 0;background:#fff;z-index:39;padding:20px 16px;flex-direction:column}
+#mnav{display:none;position:fixed;inset:64px 0 0;background:var(--bg);z-index:39;padding:20px 16px;flex-direction:column}
 #mnav.on{display:flex}
-#mnav a{font-family:Archivo,sans-serif;font-weight:900;font-stretch:72%;font-size:44px;text-transform:uppercase;line-height:1.05;padding:6px 0;border-bottom:1px solid var(--line)}
+#mnav a{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2;padding:6px 0;border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -159,7 +160,7 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 <header>
 <div class="hd wrap">
 <div style="display:flex;align-items:center;gap:6px">
-<button class="ic burger" aria-label="Menú" onclick="toggleNav()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+<button class="ic burger" aria-label="Menú" onclick="toggleNav()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 <nav class="nav" aria-label="Principal">
 <a href="#catalogo" onclick="go('Polos')">Polos</a><a href="#catalogo" onclick="go('Camisetas')">Camisetas</a><a href="#catalogo" onclick="go('Jeans')">Jeans</a><a href="#catalogo" onclick="go('Pantalones')">Pantalones</a><a href="#catalogo" onclick="go('Mujer')">Mujer</a>
 </nav>
@@ -170,9 +171,9 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 </a>
 <div style="display:flex;justify-content:flex-end;align-items:center">
 <a class="nav" href="#tiendas" style="margin-right:14px">Tiendas</a>
-<a class="ic" href="#catalogo" onclick="setTimeout(function(){$('q').focus()},400)" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
-<a class="ic" href="https://www.instagram.com/cuadradostore/" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/></svg></a>
-<a class="ic" href="https://wa.me/573007252054" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.7"><path d="M4 20l1.3-3.8A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"/></svg></a>
+<a class="ic" href="#catalogo" onclick="setTimeout(function(){$('q').focus()},400)" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+<a class="ic" href="https://www.instagram.com/cuadradostore/" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/></svg></a>
+<a class="ic" href="https://wa.me/573007252054" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.7"><path d="M4 20l1.3-3.8A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"/></svg></a>
 </div>
 </div>
 </header>
@@ -186,12 +187,12 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 <div class="shade"></div>
 <div class="txt">
 <div class="cap" style="opacity:.85">Colección 2026 · Hecho en Medellín</div>
-<h1 class="disp">Somos<br>movimiento</h1>
+<h1 class="disp">Somos movimiento</h1>
 <div class="ctas"><a class="btn solid" href="#catalogo" onclick="go('Todo')">Ver colección</a><a class="btn" href="#catalogo" onclick="go('Polos')">Polos desde $120.000</a></div>
 </div>
 </section>
 
-<div class="mq disp" style="font-size:44px;padding:16px 0;border-bottom:1px solid var(--line)" aria-hidden="true">
+<div class="mq" style="font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:18px 0;border-bottom:1px solid var(--line)" aria-hidden="true">
 <div><span>Polos</span><span>✦</span><span>Camisetas</span><span>✦</span><span>Jeans</span><span>✦</span><span>MB by Juan Cuadrado</span><span>✦</span><span>La firma Cdo.</span><span>✦</span><span>Polos</span><span>✦</span><span>Camisetas</span><span>✦</span><span>Jeans</span><span>✦</span><span>MB by Juan Cuadrado</span><span>✦</span><span>La firma Cdo.</span><span>✦</span></div>
 </div>
 
@@ -205,7 +206,7 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 
 <section id="nuevo" style="padding:72px 0 8px">
 <div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;gap:16px">
-<div><div class="cap" style="color:var(--mut)">Recién llegado</div><h2 class="disp" style="font-size:64px;margin:6px 0 0">Lo nuevo</h2></div>
+<div><div class="cap" style="color:var(--mut)">Recién llegado</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Lo nuevo</h2></div>
 <div style="display:flex;gap:6px"><button class="ic" style="border:1px solid var(--ink)" aria-label="Anterior" onclick="railBy(-1)">←</button><button class="ic" style="border:1px solid var(--ink)" aria-label="Siguiente" onclick="railBy(1)">→</button></div>
 </div>
 <div class="rail" id="newIn"></div>
@@ -230,7 +231,7 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 
 <section id="catalogo" style="padding-top:72px;scroll-margin-top:0">
 <div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap">
-<div><div class="cap" style="color:var(--mut)">Tienda</div><h2 class="disp" style="font-size:64px;margin:6px 0 0" id="catT">Toda la colección</h2></div>
+<div><div class="cap" style="color:var(--mut)">Tienda</div><h2 class="disp" style="font-size:40px;margin:6px 0 0" id="catT">Toda la colección</h2></div>
 <label style="position:relative;flex:0 1 320px"><span class="cap" style="position:absolute;left:-9999px">Buscar</span>
 <input id="q" type="search" placeholder="Buscar color, ref o prenda…" oninput="S.q=this.value;S.lim=24;render()" style="width:100%;height:44px;border:0;border-bottom:1.5px solid var(--ink);font-family:inherit;font-size:14px;padding:0 4px;outline:none;background:transparent"></label>
 </div>
@@ -257,24 +258,24 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 </section>
 
 <section id="tiendas" style="padding-top:88px">
-<div class="wrap" style="margin-bottom:22px"><div class="cap" style="color:var(--mut)">Visítanos</div><h2 class="disp" style="font-size:64px;margin:6px 0 0">Nuestras tiendas</h2></div>
+<div class="wrap" style="margin-bottom:22px"><div class="cap" style="color:var(--mut)">Visítanos</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Nuestras tiendas</h2></div>
 <div class="stores">
 <div class="store"><div class="ph">Foto: tienda oficial Medellín</div>
 <div class="cap" style="color:#bbb">Tienda oficial</div>
-<div class="disp" style="font-size:72px;margin:8px 0 12px">Medellín</div>
+<div class="disp" style="font-size:40px;margin:8px 0 12px">Medellín</div>
 <div style="font-size:14px;line-height:1.6;color:#ddd;margin-bottom:20px">Cra. 56c #49-54, Oficina 1101 · Edificio Bitania 2, La Candelaria</div>
 <div><a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=Cra.+56c+%2349-54+Edificio+Bitania+2+La+Candelaria+Medell%C3%ADn">Cómo llegar</a></div>
 </div>
-<div class="store" style="background:#2a2a2a"><div class="ph">Foto: nueva tienda Guatapé</div>
-<div><span style="background:#fff;color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.14em;padding:6px 10px;text-transform:uppercase">Próximamente</span></div>
-<div class="disp" style="font-size:72px;margin:14px 0 12px">Guatapé</div>
+<div class="store" style="background:var(--dark2)"><div class="ph">Foto: nueva tienda Guatapé</div>
+<div><span style="background:var(--bg);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.14em;padding:6px 10px;text-transform:uppercase">Próximamente</span></div>
+<div class="disp" style="font-size:40px;margin:14px 0 12px">Guatapé</div>
 <div style="font-size:14px;line-height:1.6;color:#ddd">[Dirección] · Apertura [fecha]</div>
 </div>
 </div>
 </section>
 
 <section class="wrap" style="padding-top:88px;padding-bottom:88px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:end">
-<h2 class="disp" style="font-size:clamp(48px,6vw,88px);margin:0">Únete al<br>club Cuadrado</h2>
+<h2 class="disp" style="font-size:clamp(32px,3.4vw,48px);margin:0">Únete al<br>club Cuadrado</h2>
 <div><p style="font-size:15px;color:#444;margin:0 0 18px;line-height:1.55">Lanzamientos, restocks y la apertura de Guatapé, primero en tu correo.</p>
 <form style="display:flex;border-bottom:1.5px solid var(--ink)" onsubmit="event.preventDefault();this.innerHTML='<div style=&quot;padding:14px 0;font-weight:600&quot;>¡Listo! Ya eres parte del club.</div>'">
 <label for="em" style="position:absolute;left:-9999px">Correo electrónico</label>
@@ -287,15 +288,14 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 <footer style="background:var(--ink);color:#fff">
 <div class="wrap" style="padding-top:64px;padding-bottom:28px">
 <div style="display:flex;flex-wrap:wrap;gap:56px;justify-content:space-between">
-<div style="max-width:320px"><div class="disp" style="font-size:44px">Juan Cuadrado</div><p style="color:#aaa;font-size:13px;line-height:1.7;margin-top:14px">Cra. 56c #49-54, Oficina 1101<br>Edificio Bitania 2, La Candelaria, Medellín<br>(+57) 300 725 2054 · 4084959<br>grupojuancuadrado11@gmail.com</p></div>
+<div style="max-width:320px"><div class="disp" style="font-size:26px">Juan Cuadrado</div><p style="color:#aaa;font-size:13px;line-height:1.7;margin-top:14px">Cra. 56c #49-54, Oficina 1101<br>Edificio Bitania 2, La Candelaria, Medellín<br>(+57) 300 725 2054 · 4084959<br>grupojuancuadrado11@gmail.com</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:56px;font-size:13px;line-height:2.2">
 <div><div class="cap" style="color:#777;margin-bottom:6px">Comprar</div><a href="#catalogo" onclick="go('Polos')" style="display:block">Polos</a><a href="#catalogo" onclick="go('Camisetas')" style="display:block">Camisetas</a><a href="#catalogo" onclick="go('Jeans')" style="display:block">Jeans</a><a href="#catalogo" onclick="go('Mujer')" style="display:block">Mujer</a></div>
 <div><div class="cap" style="color:#777;margin-bottom:6px">Ayuda</div><a href="https://wa.me/573007252054" style="display:block">Tallas y disponibilidad</a><a href="https://wa.me/573007252054" style="display:block">Contacto</a><a href="#tiendas" style="display:block">Tiendas</a></div>
 <div><div class="cap" style="color:#777;margin-bottom:6px">Síguenos</div><a href="https://www.instagram.com/cuadradostore/" style="display:block">Instagram</a><a href="https://www.facebook.com/JuanCuadradoStore/" style="display:block">Facebook</a><a href="https://wa.me/573007252054" style="display:block">WhatsApp</a></div>
 </div>
 </div>
-<div class="disp" style="font-size:clamp(60px,15vw,240px);color:#1f1f1f;margin-top:48px;line-height:.8;white-space:nowrap;overflow:hidden" aria-hidden="true">Somos movimiento</div>
-<div style="border-top:1px solid #2a2a2a;margin-top:20px;padding-top:18px;font-size:12px;color:#777;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>© 2026 Grupo Juan Cuadrado S.A.S.</span><span>Precios de venta al detal 2026 en pesos colombianos (COP)</span></div>
+<div style="border-top:1px solid #3a352f;margin-top:20px;padding-top:18px;font-size:12px;color:#777;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>© 2026 Grupo Juan Cuadrado S.A.S.</span><span>Precios de venta al detal 2026 en pesos colombianos (COP)</span></div>
 </div>
 </footer>
 
@@ -383,10 +383,10 @@ function renderM(){
  var brand=P.g==='mujer'?'MB by Juan Cuadrado':'Juan Cuadrado';
  var chips=[P.fit,P.fin].filter(Boolean).map(function(x){return '<span class="chip" style="cursor:default">'+x+'</span>'}).join('');
  $('modal').innerHTML='<div class="mbox">'+
- '<button type="button" aria-label="Cerrar" onclick="closeM()" class="ic" style="position:absolute;top:8px;right:8px;z-index:3;background:#fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'+
+ '<button type="button" aria-label="Cerrar" onclick="closeM()" class="ic" style="position:absolute;top:8px;right:8px;z-index:3;background:var(--bg)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'+
  '<div class="mgal"><div class="mth">'+th+'</div><div class="mbig"><img src="'+P.imgs[i]+'" alt="'+esc(P.name)+'"></div></div>'+
  '<div class="minfo"><div class="cap" style="color:var(--mut)">'+brand+' / '+TYPE[P.type]+'</div>'+
- '<h3 class="disp" style="font-size:52px;margin:0">'+esc(P.name)+'</h3>'+
+ '<h3 class="disp" style="font-size:32px;margin:0">'+esc(P.name)+'</h3>'+
  '<div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:26px;font-weight:700">'+money(P.price)+'</span>'+(P.price?'<span style="font-size:12px;color:var(--mut)">COP · precio detal</span>':'')+'</div>'+
  '<div style="display:flex;gap:6px;flex-wrap:wrap">'+chips+'</div>'+
  '<div style="border-top:1px solid var(--line);padding-top:16px;font-size:14px;display:flex;align-items:center;gap:8px"><span class="dot" style="width:14px;height:14px;background:'+(HEX[P.color]||'#ccc')+'"></span><b>Color:</b> '+esc(P.color)+'<span style="margin-left:auto;color:var(--mut)">REF '+P.ref+'</span></div>'+
