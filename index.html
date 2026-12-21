@@ -116,6 +116,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--bg) url("data:im
 .mth img{width:100%;height:100%;object-fit:cover}
 .mbig{position:relative;background:var(--card);min-height:0}
 .mbig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.minfo>*{flex-shrink:0}
 .minfo{padding:48px 40px;overflow:auto;display:flex;flex-direction:column;gap:18px;border-left:1px solid var(--line)}
 
 /* stores */
@@ -138,7 +139,7 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
  .dens6{display:none}
  .panel{padding:16px}
  .mbox{inset:0;grid-template-columns:1fr;overflow:auto}
- .mgal{grid-template-columns:1fr;grid-template-rows:auto}.mbig{aspect-ratio:3/4}.mth{flex-direction:row;order:2}
+ .mgal{display:flex;flex-direction:column}.mbig{aspect-ratio:3/4;width:100%}.mth{flex-direction:row;order:2;overflow-x:auto}
  .minfo{border-left:0;border-top:1px solid var(--line);padding:28px 20px}
  .stores{grid-template-columns:1fr}.store{min-height:380px}
  .bar{top:64px}
@@ -147,6 +148,79 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
  h2.disp{font-size:32px !important}
  .minfo h3{font-size:26px !important}
 }
+
+/* nosotros / equipo */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--card)}
+.story .ph{position:relative;min-height:620px;overflow:hidden}
+.story .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story .tx{padding:72px 56px;display:flex;flex-direction:column;gap:22px;justify-content:center}
+.story p{font-size:16px;line-height:1.7;color:#3b3632;margin:0;max-width:560px}
+.words{display:flex;gap:10px;flex-wrap:wrap}
+.words span{border:1px solid var(--ink);padding:8px 16px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.quote{border-left:2px solid var(--acc);padding:4px 0 4px 20px;font-size:19px;line-height:1.5;font-weight:500;color:var(--ink);max-width:560px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line)}
+.facts>div{background:var(--bg);padding:28px 32px}
+.facts b{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.facts span{font-size:14px;line-height:1.6;color:#4a443f}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line)}
+.tm{background:var(--bg);padding:28px 24px 30px;display:flex;flex-direction:column;gap:10px}
+.av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:var(--bg);overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.tm .rl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.tm .nm2{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.tm .wd{align-self:flex-start;background:var(--ink);color:var(--bg);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px}
+.tm p{margin:0;font-size:13.5px;line-height:1.6;color:#4a443f}
+/* instagram */
+.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.ig a{position:relative;aspect-ratio:1;overflow:hidden;background:var(--card)}
+.ig img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ig a:hover img{transform:scale(1.05)}
+/* sizes + bag */
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.sz{min-width:52px;height:44px;padding:0 12px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:600;cursor:pointer}
+.sz:hover{border-color:var(--ink)}
+.sz[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);height:44px}
+.qty button{width:40px;height:100%;border:0;background:none;font-size:18px;cursor:pointer}
+.qty span{min-width:28px;text-align:center;font-weight:600}
+#bagBtn{position:relative}
+#bagN{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 5px}
+#bag{position:fixed;inset:0;z-index:70;display:none}
+#bag.on{display:block}
+#bag .sh{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+#bag .pn{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);display:flex;flex-direction:column}
+.bi{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px 24px;border-bottom:1px solid var(--line);align-items:start}
+.bi img{width:72px;height:96px;object-fit:cover;background:var(--card);mix-blend-mode:multiply}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:14px 22px;font-size:13px;font-weight:600;z-index:80;transition:transform .3s;display:flex;gap:16px;align-items:center}
+#toast.on{transform:translateX(-50%) translateY(0)}
+@media (max-width:1000px){
+ .story{grid-template-columns:1fr}.story .ph{min-height:420px}.story .tx{padding:40px 20px}
+ .facts{grid-template-columns:1fr}.facts>div{padding:22px 16px}
+ .team{grid-template-columns:repeat(2,1fr)}.tm{padding:22px 16px}
+ .ig{grid-template-columns:repeat(3,1fr)}
+}
+
+/* checkout */
+#co{position:fixed;inset:0;z-index:75;background:var(--bg);display:none;overflow:auto}
+#co.on{display:block}
+.cohd{display:flex;justify-content:space-between;align-items:center;height:64px;border-bottom:1px solid var(--line)}
+.demo{background:var(--acc);color:#fff;font-size:12px;font-weight:600;text-align:center;padding:9px 16px;letter-spacing:.02em}
+.cog{display:grid;grid-template-columns:1.3fr 1fr;max-width:1180px;margin:0 auto}
+.cof{padding:40px 48px 64px}
+.cos{background:var(--card);padding:40px 40px 64px;border-left:1px solid var(--line)}
+.steps{display:flex;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:28px;flex-wrap:wrap}
+.steps b{color:var(--ink)}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600}
+.fld input,.fld select{height:48px;border:1px solid var(--line);background:#fff;padding:0 14px;font:inherit;font-weight:400;font-size:15px}
+.fld input:focus,.fld select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:#fff;padding:16px;cursor:pointer}
+.opt:has(input:checked){border:2px solid var(--ink);padding:15px}
+.opt input{accent-color:#1c1a17;width:18px;height:18px}
+.opt .t{flex:1;font-size:14px;line-height:1.4}.opt .t small{display:block;color:var(--mut);font-size:12px}
+.pm{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 8px;border:1px solid var(--line);font-size:10px;font-weight:800;letter-spacing:.04em;background:var(--bg)}
+.sumr{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+@media (max-width:1000px){.cog{grid-template-columns:1fr}.cof{padding:28px 16px 40px}.cos{padding:28px 16px;border-left:0;border-top:1px solid var(--line);order:-1}.row2{grid-template-columns:1fr}}
 #mnav{display:none;position:fixed;inset:64px 0 0;background:var(--bg);z-index:39;padding:20px 16px;flex-direction:column}
 #mnav.on{display:flex}
 #mnav a{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -168,14 +242,14 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 </div>
 <a href="#" aria-label="Juan Cuadrado Store, inicio" style="display:flex;align-items:center"><img src="images/logo.svg" alt="Juan Cuadrado" style="height:40px;width:auto"></a>
 <div style="display:flex;justify-content:flex-end;align-items:center">
-<a class="nav" href="#tiendas" style="margin-right:14px">Tiendas</a>
+<a class="nav" href="#nosotros" style="margin-right:22px">Nosotros</a><a class="nav" href="#tiendas" style="margin-right:14px">Tiendas</a>
 <a class="ic" href="#catalogo" onclick="setTimeout(function(){$('q').focus()},400)" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
 <a class="ic" href="https://www.instagram.com/cuadradostore/" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/></svg></a>
-<a class="ic" href="https://wa.me/573007252054" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.7"><path d="M4 20l1.3-3.8A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"/></svg></a>
+<button class="ic" id="bagBtn" aria-label="Bolsa de compras" onclick="openBag()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.7"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span id="bagN">0</span></button>
 </div>
 </div>
 </header>
-<div id="mnav"><a href="#catalogo" onclick="go('Polos');toggleNav()">Polos</a><a href="#catalogo" onclick="go('Camisetas');toggleNav()">Camisetas</a><a href="#catalogo" onclick="go('Jeans');toggleNav()">Jeans</a><a href="#catalogo" onclick="go('Pantalones');toggleNav()">Pantalones</a><a href="#catalogo" onclick="go('Mujer');toggleNav()">Mujer</a><a href="#tiendas" onclick="toggleNav()">Tiendas</a></div>
+<div id="mnav"><a href="#catalogo" onclick="go('Polos');toggleNav()">Polos</a><a href="#catalogo" onclick="go('Camisetas');toggleNav()">Camisetas</a><a href="#catalogo" onclick="go('Jeans');toggleNav()">Jeans</a><a href="#catalogo" onclick="go('Pantalones');toggleNav()">Pantalones</a><a href="#catalogo" onclick="go('Mujer');toggleNav()">Mujer</a><a href="#nosotros" onclick="toggleNav()">Nosotros</a><a href="#equipo" onclick="toggleNav()">Equipo</a><a href="#tiendas" onclick="toggleNav()">Tiendas</a></div>
 
 <main>
 <section class="hero" aria-label="Colección 2026">
@@ -255,21 +329,67 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 <div id="more" style="text-align:center;padding:40px 16px 8px"></div>
 </section>
 
+<section id="nosotros" style="padding-top:88px;scroll-margin-top:64px">
+<div class="wrap" style="margin-bottom:22px"><div class="cap" style="color:var(--mut)">Nosotros</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Fe, amor y perseverancia</h2></div>
+<div class="story">
+<div class="ph"><img src="images/n085-1.jpg" alt="Polo Juan Cuadrado"></div>
+<div class="tx">
+<div class="cap" style="color:var(--acc)">Nuestra historia</div>
+<p>Juan Cuadrado nació de una idea de Juan, una figura importante para Colombia, y hoy es la forma de mantener su legado siempre vivo. Para Juan la marca es tres cosas: imagen, socio e inspiración.</p>
+<p>Marcela, su mamá y dueña de la marca, siempre creyó en ella. Para Marcela la marca también es una forma de generar empleo. No fue fácil: el momento más duro fue el COVID, cuando estuvieron a punto de cerrar. Salieron adelante con un gran equipo de trabajo.</p>
+<div class="quote">“Esto para mí fue un reto que no fue fácil. En el camino pasé muchos tropiezos, pero nunca me rendí, porque trabajando con amor, perseverancia y dedicación podría lograrlo.”<div style="font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:10px">Marcela · Fundadora</div></div>
+<div class="words"><span>Fe</span><span>Amor</span><span>Perseverancia</span></div>
+</div>
+</div>
+<div class="facts">
+<div><b>100% colombiana</b><span>Hecha por familias colombianas, con mano de obra colombiana.</span></div>
+<div><b>Clásica con identidad</b><span>Del fit empresarial al clásico y al slim, con una parte gráfica cuidada y sobria. Cdo. es de Cuadrado.</span></div>
+<div><b>Para toda la familia</b><span>Empezamos con adultos jóvenes, luego llegó lo urbano y juvenil, después niños y la línea MB para mujer.</span></div>
+</div>
+<div class="wrap" style="padding-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:end">
+<div><div class="cap" style="color:var(--mut);margin-bottom:8px">Hacia dónde vamos</div><div style="font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.35;max-width:560px">En cinco años queremos estar posicionados a nivel nacional y llegar a cada rincón de Colombia.</div></div>
+<div style="font-size:15px;line-height:1.6;color:#4a443f;max-width:480px">Si es tu primera vez con nosotros, bienvenido a conocer nuestra marca: buena calidad, y estamos seguros de que vas a quedar enamorado.</div>
+</div>
+</section>
+
+<section id="equipo" style="padding-top:88px;scroll-margin-top:64px">
+<div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px">
+<div><div class="cap" style="color:var(--mut)">El equipo</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Una familia detrás de cada prenda</h2></div>
+<p style="font-size:15px;color:#4a443f;max-width:420px;margin:0;line-height:1.55">Cuando le preguntamos al equipo qué es Juan Cuadrado, la palabra que más se repitió fue <b>familia</b>.</p>
+</div>
+<div class="team" id="team"></div>
+</section>
+
 <section id="tiendas" style="padding-top:88px">
 <div class="wrap" style="margin-bottom:22px"><div class="cap" style="color:var(--mut)">Visítanos</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Nuestras tiendas</h2></div>
 <div class="stores">
-<div class="store"><div class="ph">Foto: tienda oficial Medellín</div>
-<div class="cap" style="color:#bbb">Tienda oficial</div>
+<div class="store"><div class="ph">Foto: sede Medellín</div>
+<div class="cap" style="color:#bbb">Sede principal</div>
 <div class="disp" style="font-size:40px;margin:8px 0 12px">Medellín</div>
 <div style="font-size:14px;line-height:1.6;color:#ddd;margin-bottom:20px">Cra. 56c #49-54, Oficina 1101 · Edificio Bitania 2, La Candelaria</div>
 <div><a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=Cra.+56c+%2349-54+Edificio+Bitania+2+La+Candelaria+Medell%C3%ADn">Cómo llegar</a></div>
 </div>
-<div class="store" style="background:var(--dark2)"><div class="ph">Foto: nueva tienda Guatapé</div>
-<div><span style="background:var(--bg);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.14em;padding:6px 10px;text-transform:uppercase">Nueva tienda</span></div>
+<div class="store" style="background:var(--dark2)"><div class="ph">Foto: almacén Guatapé</div>
+<div><span style="background:var(--bg);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.14em;padding:6px 10px;text-transform:uppercase">Nuestro primer almacén</span></div>
 <div class="disp" style="font-size:40px;margin:14px 0 12px">Guatapé</div>
 <div style="font-size:14px;line-height:1.6;color:#ddd;margin-bottom:20px">Museo del Zócalo, Local 304 · Guatapé, Antioquia</div>
 <div><a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=Museo+del+Z%C3%B3calo+Guatap%C3%A9">Cómo llegar</a></div>
 </div>
+</div>
+</section>
+
+<section id="instagram" style="padding-top:88px">
+<div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px">
+<div><div class="cap" style="color:var(--mut)">Instagram</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">@cuadradostore</h2></div>
+<a class="btn dark" href="https://www.instagram.com/cuadradostore/" target="_blank" rel="noopener">Síguenos en Instagram</a>
+</div>
+<div class="ig">
+<a href="https://www.instagram.com/cuadradostore/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img loading="lazy" src="images/n059-1.jpg" alt=""></a>
+<a href="https://www.instagram.com/cuadradostore/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img loading="lazy" src="images/n034-1.jpg" alt=""></a>
+<a href="https://www.instagram.com/cuadradostore/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img loading="lazy" src="images/n062-1.jpg" alt=""></a>
+<a href="https://www.instagram.com/cuadradostore/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img loading="lazy" src="images/n044-1.jpg" alt=""></a>
+<a href="https://www.instagram.com/cuadradostore/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img loading="lazy" src="images/n088-1.jpg" alt=""></a>
+<a href="https://www.instagram.com/cuadradostore/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img loading="lazy" src="images/n046-1.jpg" alt=""></a>
 </div>
 </section>
 
@@ -298,6 +418,9 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 </div>
 </footer>
 
+<div id="bag" role="dialog" aria-modal="true" aria-label="Bolsa de compras"><div class="sh" onclick="closeBag()"></div><div class="pn" id="bagPn"></div></div>
+<div id="co" role="dialog" aria-modal="true" aria-label="Finalizar compra"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="Detalle del producto" onclick="if(event.target===this)closeM()"></div>
 
 <a href="https://wa.me/573007252054" aria-label="Escríbenos por WhatsApp" style="position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:27px;background:#25D366;display:flex;align-items:center;justify-content:center;z-index:45;box-shadow:0 6px 18px rgba(0,0,0,.22)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 20l1.3-3.8A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"/></svg></a>
@@ -372,9 +495,9 @@ function togglePanel(){var p=$('panel'),o=!p.classList.contains('open');p.classL
 function dens(d){var g=$('grid');var on=g.classList.contains(d);g.classList.remove('d2','d6');if(!on)g.classList.add(d)}
 function toggleNav(){$('mnav').classList.toggle('on')}
 function railBy(d){var r=$('newIn');r.scrollBy({left:d*r.clientWidth*.75,behavior:'smooth'})}
-function openM(l,k){S.ol=l;S.open=k;S.idx=0;renderM();document.body.style.overflow='hidden'}
+function openM(l,k){S.ol=l;S.open=k;S.idx=0;S.size=null;S.qty=1;renderM();document.body.style.overflow='hidden'}
 function closeM(){$('modal').classList.remove('on');S.ol=null;document.body.style.overflow=''}
-function step(d){var L=LISTS[S.ol];S.open=(S.open+d+L.length)%L.length;S.idx=0;renderM()}
+function step(d){var L=LISTS[S.ol];S.open=(S.open+d+L.length)%L.length;S.idx=0;S.size=null;S.qty=1;renderM()}
 function pick(j){S.idx=j;renderM()}
 function renderM(){
  var P=LISTS[S.ol][S.open],i=Math.min(S.idx,P.imgs.length-1);
@@ -389,8 +512,13 @@ function renderM(){
  '<div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:26px;font-weight:700">'+money(P.price)+'</span>'+(P.price?'<span style="font-size:12px;color:var(--mut)">COP · precio detal</span>':'')+'</div>'+
  '<div style="display:flex;gap:6px;flex-wrap:wrap">'+chips+'</div>'+
  '<div style="border-top:1px solid var(--line);padding-top:16px;font-size:14px;display:flex;align-items:center;gap:8px"><span class="dot" style="width:14px;height:14px;background:'+(HEX[P.color]||'#ccc')+'"></span><b>Color:</b> '+esc(P.color)+'<span style="margin-left:auto;color:var(--mut)">REF '+P.ref+'</span></div>'+
- '<div style="font-size:14px;line-height:1.6;color:#444">Escríbenos por WhatsApp para confirmar tu talla y disponibilidad. Envíos a toda Colombia.</div>'+
- '<a class="btn dark" href="'+wa(P)+'" style="height:56px">Pedir por WhatsApp</a>'+
+ '<div><div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="cap">Talla'+(S.size?': '+S.size:'')+'</span><a class="ul" href="'+wa(P)+'" target="_blank" rel="noopener" style="font-size:12px;color:var(--mut)">¿Dudas con tu talla?</a></div>'+
+ '<div class="sizes">'+sizesFor(P).map(function(z){return '<button type="button" class="sz" aria-pressed="'+(S.size===z)+'" onclick="pickSize(\''+z+'\')">'+z+'</button>'}).join('')+'</div>'+
+ '<div id="szErr" style="display:none;color:#b3261e;font-size:12px;margin-top:8px">Elige una talla para continuar.</div></div>'+
+ '<div style="display:flex;gap:10px;align-items:stretch"><div class="qty"><button type="button" aria-label="Menos" onclick="chQty(-1)">−</button><span>'+S.qty+'</span><button type="button" aria-label="Más" onclick="chQty(1)">+</button></div>'+
+ '<button type="button" class="btn dark" style="flex:1;height:44px" onclick="addToBag()">Agregar a la bolsa</button></div>'+
+ '<a class="btn" href="'+wa(P)+'" target="_blank" rel="noopener" style="height:44px">Preguntar por WhatsApp</a>'+
+ '<div style="font-size:13px;line-height:1.6;color:#555">Envíos a toda Colombia. Confirmamos disponibilidad y pago por WhatsApp.</div>'+
  '<div style="display:flex;gap:8px"><button type="button" class="btn" style="flex:1" onclick="step(-1)">← Anterior</button><button type="button" class="btn" style="flex:1" onclick="step(1)">Siguiente →</button></div>'+
  '</div></div>';
  $('modal').classList.add('on');
@@ -398,6 +526,139 @@ function renderM(){
 document.addEventListener('keydown',function(e){if(!S.ol)return;if(e.key==='Escape')closeM();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 LISTS.newin=NEWIN.map(function(id){return PRODUCTS.filter(function(p){return p.id===id})[0]}).filter(Boolean);
 $('newIn').innerHTML=LISTS.newin.map(function(p,k){return card(p,'newin',k,'Nuevo')}).join('');
+var TEAM=[
+ {n:'Marcela',r:'Dueña y fundadora',w:'Fortaleza',t:'Su momento más difícil fue cuando iban a cerrar la marca. Lo que más le gusta: compartir con un gran equipo de trabajo. Su recuerdo favorito: la primera vez en Colombiamoda.'},
+ {n:'Camila',r:'Administradora · 5 años',w:'Familia',t:'Lo que más valora es la calidad humana de la empresa. Su recuerdo favorito: el primer Colombiamoda de la marca.'},
+ {n:'Eliana',r:'Contadora · 6 años',w:'Familia',t:'Le encanta el ambiente de trabajo. Para ella, la dedicación, el trabajo y la felicidad del equipo son un reflejo de la marca.'},
+ {n:'Daniela',a:'La Negra',r:'Auxiliar contable · 3 años',w:'Bendición',t:'Lo que más le gusta es el ambiente laboral y el trabajo de los empleados en familia. Su recuerdo favorito: el viaje de empresa.'},
+ {n:'Ruca',r:'Asesora de ventas · 5 años',w:'Familia',t:'Disfruta un ambiente libre, con autonomía y sin presión. Para ella lo especial es la calidad, pensada en lo que el cliente quiere.'},
+ {n:'Hernán',r:'Diseñador · 4 años',w:'Objetiva',t:'Se encarga de toda la parte gráfica. Lo que lo enorgullece: ver cómo creció la producción. Para él, el diseño es la clave de la marca.'},
+ {n:'El Negro',r:'Jefe de bodega · 6 años',w:'Familia',t:'Llegó en plena pandemia, sin trabajo, y aquí su vida cambió para bien. Lo que lo marca: el cariño y el trato diferente. Cada cosa que hacemos, la hacemos con mucho amor.'},
+ {n:'Will',r:'Bodega · 3 años',w:'Unión',t:'Lo que más le gusta son las personas de la empresa y seguir aprendiendo cosas nuevas. Su recuerdo favorito: el viaje de empresa a México.'}
+];
+var AVC=['#8a5a3c','#5b6438','#3d5a80','#6d1a24','#77706a','#1f4a3a','#b8862f','#2b2723'];
+document.getElementById('team').innerHTML=TEAM.map(function(m,i){
+ var ini=m.n.split(' ').map(function(x){return x[0]}).join('').slice(0,2);
+ return '<div class="tm"><div class="av" style="background:'+AVC[i%AVC.length]+'">'+(m.img?'<img src="'+m.img+'" alt="">':ini)+'</div>'+
+ '<div><div class="nm2">'+m.n+(m.a?' <span style="font-size:14px;color:var(--mut);font-weight:500">· '+m.a+'</span>':'')+'</div><div class="rl" style="margin-top:4px">'+m.r+'</div></div>'+
+ '<span class="wd">'+m.w+'</span><p>'+m.t+'</p></div>'}).join('');
+
+/* sizes */
+function sizesFor(p){
+ if(p.type==='Mujer')return ['6','8','10','12','14','16'];
+ if(p.type==='Jeans'||/pantal|carpintero|jean/i.test(p.name))return ['28','30','32','34','36','38'];
+ return ['S','M','L','XL','XXL'];
+}
+/* bag */
+var BAG=[];try{BAG=JSON.parse(localStorage.getItem('jcBag')||'[]')}catch(e){BAG=[]}
+function saveBag(){try{localStorage.setItem('jcBag',JSON.stringify(BAG))}catch(e){}updBagN()}
+function updBagN(){var n=BAG.reduce(function(a,b){return a+b.q},0),el=$('bagN');el.textContent=n;el.style.display=n?'flex':'none'}
+function findP(id){return PRODUCTS.filter(function(p){return p.id===id})[0]}
+function addToBag(){
+ var P=LISTS[S.ol][S.open];
+ if(!S.size){$('szErr').style.display='block';return}
+ var ex=BAG.filter(function(b){return b.id===P.id&&b.s===S.size})[0];
+ if(ex)ex.q+=S.qty;else BAG.push({id:P.id,s:S.size,q:S.qty});
+ saveBag();closeM();toast('Agregado a tu bolsa · Talla '+S.size);
+}
+function toast(m){var t=$('toast');t.innerHTML='<span>'+m+'</span><button onclick="openBag()" style="background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer">Ver bolsa</button>';t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},3500)}
+function bagTotal(){return BAG.reduce(function(a,b){var p=findP(b.id);return a+(p&&p.price?p.price*b.q:0)},0)}
+function bagQ(i,d){BAG[i].q+=d;if(BAG[i].q<1)BAG.splice(i,1);saveBag();renderBag()}
+function openBag(){$('toast').classList.remove('on');renderBag();$('bag').classList.add('on');document.body.style.overflow='hidden'}
+function closeBag(){$('bag').classList.remove('on');document.body.style.overflow=''}
+function renderBag(){
+ var head='<div style="display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)"><div style="font-size:18px;font-weight:600">Tu bolsa</div><button class="ic" aria-label="Cerrar" onclick="closeBag()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>';
+ if(!BAG.length){$('bagPn').innerHTML=head+'<div style="padding:60px 24px;text-align:center;color:var(--mut);font-size:14px">Tu bolsa está vacía.<br><br><a class="btn dark" href="#catalogo" onclick="closeBag()">Ver colección</a></div>';return}
+ var items=BAG.map(function(b,i){var p=findP(b.id);if(!p)return '';
+  return '<div class="bi"><img src="'+p.imgs[0]+'" alt=""><div><div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;line-height:1.35">'+esc(p.name)+'</div><div style="font-size:12px;color:var(--mut);margin:4px 0 10px">'+esc(p.color)+' · Talla '+b.s+' · REF '+p.ref+'</div><div class="qty" style="height:34px"><button aria-label="Quitar uno" onclick="bagQ('+i+',-1)">−</button><span>'+b.q+'</span><button aria-label="Agregar uno" onclick="bagQ('+i+',1)">+</button></div></div><div style="font-weight:700;font-size:14px">'+(p.price?money(p.price*b.q):'Consultar')+'</div></div>'}).join('');
+ var foot='<div style="margin-top:auto;padding:20px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px">'+
+ '<div style="display:flex;justify-content:space-between;font-size:16px"><span>Total estimado</span><b>'+money(bagTotal())+'</b></div>'+
+ '<div style="font-size:12px;color:var(--mut);line-height:1.5">Envío gratis desde $300.000. Paga en línea o envíanos tu pedido por WhatsApp.</div>'+
+ '<button class="btn dark" style="height:56px" onclick="openCO()">Pagar en línea</button>'+
+ '<a class="btn" style="height:48px;color:#1f7a4d;border-color:#1f7a4d" href="'+bagWa()+'" target="_blank" rel="noopener">Pedir por WhatsApp</a>'+
+ '<button class="btn" onclick="BAG=[];saveBag();renderBag()" style="height:40px;font-size:11px">Vaciar bolsa</button></div>';
+ $('bagPn').innerHTML=head+'<div style="overflow:auto">'+items+'</div>'+foot;
+}
+function bagWa(){
+ var L=['Hola Juan Cuadrado, quiero hacer este pedido:',''];
+ BAG.forEach(function(b,i){var p=findP(b.id);if(p)L.push((i+1)+'. '+p.name+' ('+p.color+') · REF '+p.ref+' · Talla '+b.s+' · x'+b.q+' · '+(p.price?money(p.price*b.q):'consultar precio'))});
+ L.push('','Total estimado: '+money(bagTotal()),'','Mi nombre:','Ciudad de envío:');
+ return 'https://wa.me/573007252054?text='+encodeURIComponent(L.join('\n'));
+}
+
+/* checkout (vista previa) */
+var SHIP=[{id:'med',t:'Envío Medellín y área metropolitana',d:'1 a 2 días hábiles',c:12000},{id:'nal',t:'Envío nacional',d:'3 a 5 días hábiles · a cualquier ciudad de Colombia',c:18000},{id:'gua',t:'Recoger en tienda Guatapé',d:'Museo del Zócalo, Local 304 · listo en 24 h',c:0}];
+var FREE=300000;
+var CO={step:1,ship:'nal',pay:'card',d:{}};
+function shipCost(){var t=bagTotal(),o=SHIP.filter(function(x){return x.id===CO.ship})[0];if(!o)return 0;if(o.c&&t>=FREE)return 0;return o.c}
+function openCO(){if(!BAG.length)return;closeBag();CO.step=1;renderCO();$('co').classList.add('on');document.body.style.overflow='hidden';$('co').scrollTop=0}
+function closeCO(){$('co').classList.remove('on');document.body.style.overflow=''}
+function coSummary(){
+ var it=BAG.map(function(b){var p=findP(b.id);if(!p)return'';return '<div style="display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px 0"><div style="position:relative"><img src="'+p.imgs[0]+'" alt="" style="width:56px;height:72px;object-fit:cover;mix-blend-mode:multiply;background:var(--bg)"><span style="position:absolute;top:-6px;right:-6px;background:var(--ink);color:var(--bg);font-size:10px;font-weight:700;border-radius:9px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center">'+b.q+'</span></div><div style="font-size:12px;line-height:1.4"><b style="text-transform:uppercase;letter-spacing:.03em">'+esc(p.name)+'</b><br><span style="color:var(--mut)">Talla '+b.s+' · '+esc(p.color)+'</span></div><div style="font-size:13px;font-weight:600">'+money((p.price||0)*b.q)+'</div></div>'}).join('');
+ var sc=shipCost(),t=bagTotal();
+ return '<div class="cap" style="margin-bottom:12px">Resumen del pedido</div>'+it+
+ '<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">'+
+ '<div class="sumr"><span>Subtotal</span><span>'+money(t)+'</span></div>'+
+ '<div class="sumr"><span>Envío</span><span>'+(CO.step===1&&!CO.ship?'Se calcula en el siguiente paso':(sc?money(sc):'Gratis'))+'</span></div>'+
+ (t<FREE?'<div style="font-size:12px;color:var(--acc);padding:4px 0">Te faltan '+money(FREE-t)+' para envío gratis</div>':'<div style="font-size:12px;color:#1f7a4d;padding:4px 0">¡Tienes envío gratis!</div>')+
+ '<div class="sumr" style="font-size:18px;font-weight:700;border-top:1px solid var(--line);margin-top:8px;padding-top:14px"><span>Total</span><span>'+money(t+sc)+' <small style="font-size:11px;font-weight:500;color:var(--mut)">COP</small></span></div></div>';
+}
+function coField(id,label,type,ph,full){var v=CO.d[id]||'';return '<label class="fld"'+(full?' style="grid-column:1/-1"':'')+'>'+label+'<input id="f_'+id+'" type="'+type+'" value="'+esc(v)+'" placeholder="'+ph+'" required oninput="CO.d.'+id+'=this.value"></label>'}
+function coNext(){
+ if(CO.step===1){var need=['nombre','cel','correo'];if(CO.ship!=='gua')need=need.concat(['depto','ciudad','dir']);
+  for(var i=0;i<need.length;i++){var el=$('f_'+need[i]);if(el&&!el.value.trim()){el.focus();el.style.borderColor='#b3261e';return}}}
+ CO.step++;renderCO();$('co').scrollTop=0;
+}
+function renderCO(){
+ var st=['Envío','Pago','Confirmación'].map(function(x,i){return (i+1===CO.step?'<b>':'')+(i+1)+'. '+x+(i+1===CO.step?'</b>':'')}).join('<span>→</span>');
+ var hd='<div class="demo">Vista previa: así se vería la compra en línea. Los pagos todavía no están activos.</div>'+
+ '<div class="cohd wrap"><img src="images/logo.svg" alt="Juan Cuadrado" style="height:34px"><button class="chip" onclick="closeCO()">← Volver a la tienda</button></div>';
+ var body='';
+ if(CO.step===1){
+  body='<div class="steps">'+st+'</div><h2 style="font-size:26px;font-weight:600;margin:0 0 20px">Datos de contacto</h2>'+
+  '<div class="row2">'+coField('nombre','Nombre completo','text','Ej: Laura Gómez',1)+coField('cel','Celular','tel','300 000 0000')+coField('correo','Correo electrónico','email','tu@correo.com')+'</div>'+
+  '<h2 style="font-size:26px;font-weight:600;margin:36px 0 16px">Método de envío</h2><div style="display:flex;flex-direction:column;gap:8px">'+
+  SHIP.map(function(o){var c=o.c&&bagTotal()<FREE?money(o.c):'Gratis';return '<label class="opt"><input type="radio" name="ship" '+(CO.ship===o.id?'checked':'')+' onchange="CO.ship=\''+o.id+'\';renderCO()"><span class="t">'+o.t+'<small>'+o.d+'</small></span><b style="font-size:14px">'+c+'</b></label>'}).join('')+'</div>'+
+  (CO.ship!=='gua'?'<h2 style="font-size:26px;font-weight:600;margin:36px 0 16px">Dirección de envío</h2><div class="row2">'+
+   '<label class="fld">Departamento<select id="f_depto" onchange="CO.d.depto=this.value"><option value="">Selecciona</option>'+['Antioquia','Atlántico','Bogotá D.C.','Bolívar','Boyacá','Caldas','Cundinamarca','Huila','Meta','Nariño','Norte de Santander','Quindío','Risaralda','Santander','Tolima','Valle del Cauca','Otro'].map(function(x){return '<option'+(CO.d.depto===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label>'+
+   coField('ciudad','Ciudad','text','Ej: Medellín')+coField('dir','Dirección','text','Calle, carrera, número',1)+coField('det','Apto, casa, barrio (opcional)','text','Opcional',1).replace(' required','')+'</div>':'')+
+  '<button class="btn dark" style="width:100%;height:56px;margin-top:32px" onclick="coNext()">Continuar al pago</button>';
+ }else if(CO.step===2){
+  var o=SHIP.filter(function(x){return x.id===CO.ship})[0];
+  body='<div class="steps">'+st+'</div>'+
+  '<div style="border:1px solid var(--line);background:#fff;font-size:14px;margin-bottom:32px">'+
+  '<div style="display:flex;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line)"><span style="color:var(--mut);width:80px">Contacto</span><span style="flex:1">'+esc(CO.d.nombre||'')+' · '+esc(CO.d.cel||'')+'</span><button class="ul" style="border:0;background:none;cursor:pointer;font-size:12px" onclick="CO.step=1;renderCO()">Cambiar</button></div>'+
+  '<div style="display:flex;gap:16px;padding:14px 16px"><span style="color:var(--mut);width:80px">Envío</span><span style="flex:1">'+o.t+(CO.ship!=='gua'?'<br><span style="color:var(--mut)">'+esc(CO.d.dir||'')+', '+esc(CO.d.ciudad||'')+', '+esc(CO.d.depto||'')+'</span>':'')+'</span><button class="ul" style="border:0;background:none;cursor:pointer;font-size:12px" onclick="CO.step=1;renderCO()">Cambiar</button></div></div>'+
+  '<h2 style="font-size:26px;font-weight:600;margin:0 0 6px">Pago</h2><div style="font-size:13px;color:var(--mut);margin-bottom:16px">Todas las transacciones son seguras. Pagas en la pasarela de pagos, nunca en esta página.</div><div style="display:flex;flex-direction:column;gap:8px">'+
+  [['card','Tarjeta crédito o débito','Visa, Mastercard, American Express','<span class="pm">VISA</span><span class="pm">MC</span><span class="pm">AMEX</span>'],
+   ['pse','PSE','Débito desde tu cuenta bancaria','<span class="pm">PSE</span>'],
+   ['nequi','Nequi','Paga desde tu app Nequi','<span class="pm">NEQUI</span>'],
+   ['bc','Botón Bancolombia','Paga desde tu cuenta Bancolombia','<span class="pm">BANCOLOMBIA</span>'],
+   ['ce','Contraentrega','Pagas en efectivo al recibir (solo Medellín)','<span class="pm">$</span>']].map(function(m){return '<label class="opt"><input type="radio" name="pay" '+(CO.pay===m[0]?'checked':'')+' onchange="CO.pay=\''+m[0]+'\'"><span class="t">'+m[1]+'<small>'+m[2]+'</small></span><span style="display:flex;gap:4px">'+m[3]+'</span></label>'}).join('')+'</div>'+
+  '<button class="btn dark" style="width:100%;height:56px;margin-top:32px" onclick="coNext()">Pagar '+money(bagTotal()+shipCost())+'</button>'+
+  '<div style="font-size:12px;color:var(--mut);text-align:center;margin-top:12px">Al pagar serás llevado a la pasarela de pagos (por ejemplo Wompi) para completar tu compra.</div>';
+ }else{
+  body='<div class="steps">'+st+'</div><div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">'+
+  '<div style="width:56px;height:56px;border-radius:28px;background:#1f7a4d;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg></div>'+
+  '<h2 style="font-size:30px;font-weight:600;margin:0">¡Gracias'+(CO.d.nombre?', '+esc(CO.d.nombre.split(' ')[0]):'')+'!</h2>'+
+  '<div style="font-size:15px;line-height:1.6;color:#4a443f;max-width:520px">Así se vería la confirmación: tu pedido <b>JC-0001</b> fue recibido. Te enviaremos la confirmación al correo y el número de guía por WhatsApp cuando salga tu pedido.</div>'+
+  '<div style="border:1px dashed var(--acc);padding:14px 16px;font-size:13px;color:var(--acc);max-width:520px">Esto es una vista previa: no se hizo ningún cobro. Mientras activamos los pagos, puedes enviarnos este mismo pedido por WhatsApp.</div>'+
+  '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn dark" style="background:#1f7a4d;border-color:#1f7a4d" target="_blank" rel="noopener" href="'+coWa()+'">Enviar pedido por WhatsApp</a><button class="btn" onclick="closeCO()">Volver a la tienda</button></div></div>';
+ }
+ $('co').innerHTML=hd+'<div class="cog"><div class="cof">'+body+'</div><div class="cos">'+coSummary()+'</div></div>';
+}
+function coWa(){
+ var o=SHIP.filter(function(x){return x.id===CO.ship})[0];
+ var u=decodeURIComponent(bagWa().split('text=')[1]).split('\n\nTotal')[0];
+ var L=[u,'','Envío: '+o.t+(shipCost()?' ('+money(shipCost())+')':' (gratis)'),'Total: '+money(bagTotal()+shipCost()),'','Nombre: '+(CO.d.nombre||''),'Celular: '+(CO.d.cel||'')];
+ if(CO.ship!=='gua')L.push('Dirección: '+[CO.d.dir,CO.d.det,CO.d.ciudad,CO.d.depto].filter(Boolean).join(', '));
+ return 'https://wa.me/573007252054?text='+encodeURIComponent(L.join('\n'));
+}
+
+function pickSize(sz){S.size=sz;renderM()}
+function chQty(d){S.qty=Math.max(1,S.qty+d);renderM()}
+updBagN();
+
 render();
 </script>
 </body>
