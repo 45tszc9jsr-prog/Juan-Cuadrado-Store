@@ -545,9 +545,10 @@ document.getElementById('team').innerHTML=TEAM.map(function(m,i){
 
 /* sizes */
 function sizesFor(p){
- if(p.type==='Mujer')return ['6','8','10','12','14','16'];
- if(p.type==='Jeans'||/pantal|carpintero|jean/i.test(p.name))return ['28','30','32','34','36','38'];
- return ['S','M','L','XL','XXL'];
+ if(p.type==='Niños'||p.g==='nino')return ['4','6','8','10','12','14','16'];
+ if(p.type==='Mujer')return ['6','8','10','12','14'];
+ if(p.type==='Jeans'||p.type==='Pantalones'||/pantal|carpintero|jean/i.test(p.name))return ['30','32','34','36','38'];
+ return ['S','M','L','XL'];
 }
 /* bag */
 var BAG=[];try{BAG=JSON.parse(localStorage.getItem('jcBag')||'[]')}catch(e){BAG=[]}
