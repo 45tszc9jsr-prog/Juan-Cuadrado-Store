@@ -444,7 +444,7 @@ PRODUCTS.forEach(function(p,i){
 var S={cat:'Todo',f:{fam:[],fit:[],fin:[]},sort:'rel',q:'',lim:24,ol:null,open:0,idx:0},LISTS={};
 function $(i){return document.getElementById(i)}
 function money(v){return v?'$'+v.toLocaleString('es-CO').replace(/,/g,'.'):'Consultar precio'}
-function wa(p){return 'https://wa.me/573007252054?text='+encodeURIComponent('Hola, me interesa la REF '+p.ref+' - '+p.name+' ('+p.color+')'+(p.price?', '+money(p.price):'')+'. ¿Tienen disponibilidad?')}
+function wa(p){return 'https://wa.me/573007252054?text='+encodeURIComponent('Hola Cuadrado Store, me interesa la REF '+p.ref+' - '+p.name+' ('+p.color+')'+(p.price?', '+money(p.price):'')+'. ¿Tienen disponibilidad?')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function card(p,list,k,tag){
  return '<button type="button" class="pc" onclick="openM(\''+list+'\','+k+')" aria-label="'+esc(p.name)+', '+money(p.price)+'">'+
@@ -581,7 +581,7 @@ function renderBag(){
  $('bagPn').innerHTML=head+'<div style="overflow:auto">'+items+'</div>'+foot;
 }
 function bagWa(){
- var L=['Hola Juan Cuadrado, quiero hacer este pedido:',''];
+ var L=['Hola Cuadrado Store, quiero hacer este pedido:',''];
  BAG.forEach(function(b,i){var p=findP(b.id);if(p)L.push((i+1)+'. '+p.name+' ('+p.color+') · REF '+p.ref+' · Talla '+b.s+' · x'+b.q+' · '+(p.price?money(p.price*b.q):'consultar precio'))});
  L.push('','Total estimado: '+money(bagTotal()),'','Mi nombre:','Ciudad de envío:');
  return 'https://wa.me/573007252054?text='+encodeURIComponent(L.join('\n'));
