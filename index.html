@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Juan Cuadrado Store — Somos movimiento</title>
+<title>Cuadrado Store | Ropa colombiana y moda urbana</title>
+<meta property="og:title" content="Cuadrado Store | Ropa colombiana y moda urbana">
+<meta property="og:description" content="Polos, camisetas, jeans, mujer y niños. Hecho en Medellín, Colombia.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:image" content="https://cuadradostore.vercel.app/images/campana/juan-polo-navy.jpg">
 <meta name="description" content="Juan Cuadrado Store: polos, camisetas, jeans y la línea MB by Juan Cuadrado. Hecho en Medellín, Colombia.">
 <link rel="icon" href="images/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,6 +81,13 @@ header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px s
 .rail::-webkit-scrollbar{display:none}
 .rail>*{scroll-snap-align:start}
 
+/* collections */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.col{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--dark)}
+.col img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.col:hover img{transform:scale(1.03)}
+.col .ct{position:absolute;left:0;right:0;bottom:0;padding:90px 24px 24px;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.7));display:flex;flex-direction:column;gap:4px}
+.col b{font-size:28px;font-weight:600;letter-spacing:-.01em}.col small{font-size:14px}
+@media (max-width:1000px){.cols{grid-template-columns:1fr}.col{aspect-ratio:4/5}}
 /* campaign */
 .camp{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#fff}
 .camp .ph{position:relative;min-height:640px;overflow:hidden}
@@ -257,9 +269,9 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 
 <main>
 <section class="hero" aria-label="Colección 2026">
-<div><img src="images/n059-1.jpg" alt="Polo azul navy Juan Cuadrado"></div>
+<div><img src="images/campana/juan-polo-navy.jpg" alt="Juan Cuadrado con polo azul navy de la colección 2026" style="object-position:50% 22%"></div>
 <div><img src="images/n088-1.jpg" alt="Polo blanca Juan Cuadrado"></div>
-<div><img src="images/n062-1.jpg" alt="Polo beige Juan Cuadrado"></div>
+<div><img src="images/campana/denim.jpg" alt="Jean carpintero Juan Cuadrado en una estación de metro"></div>
 <div class="shade"></div>
 <div class="txt">
 <div class="cap" style="opacity:.85">Colección 2026 · Hecho en Medellín</div>
@@ -292,6 +304,15 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 <div style="display:flex;gap:6px"><button class="ic" style="border:1px solid var(--ink)" aria-label="Anterior" onclick="railBy(-1)">←</button><button class="ic" style="border:1px solid var(--ink)" aria-label="Siguiente" onclick="railBy(1)">→</button></div>
 </div>
 <div class="rail" id="newIn"></div>
+</section>
+
+<section id="colecciones" style="padding-top:72px" aria-label="Colecciones">
+<div class="wrap" style="margin-bottom:22px"><div class="cap" style="color:var(--mut)">Colecciones</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Del ritmo de la cancha al de todos los días</h2></div>
+<div class="cols">
+<a class="col" href="#catalogo" onclick="go('Camisetas')"><img loading="lazy" src="images/campana/urban.jpg" alt="Camiseta para hombre de la colección Urban"><span class="ct"><b>Urban</b><small>La ciudad también es movimiento</small></span></a>
+<a class="col" href="#catalogo" onclick="go('Polos')"><img loading="lazy" src="images/campana/heritage.jpg" alt="Detalle de polo blanca con la firma Cdo."><span class="ct"><b>Heritage</b><small>Clásicos con una nueva energía</small></span></a>
+<a class="col" href="#catalogo" onclick="go('Mujer')"><img loading="lazy" src="images/campana/lifestyle.jpg" alt="Moda para mujer de la colección Lifestyle"><span class="ct"><b>Lifestyle</b><small>Tu estilo, en cada momento</small></span></a>
+</div>
 </section>
 
 <section class="camp" style="margin-top:72px">
@@ -342,7 +363,7 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 <section id="nosotros" style="padding-top:88px;scroll-margin-top:64px">
 <div class="wrap" style="margin-bottom:22px"><div class="cap" style="color:var(--mut)">Nosotros</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Fe, amor y perseverancia</h2></div>
 <div class="story">
-<div class="ph"><img src="images/n085-1.jpg" alt="Polo Juan Cuadrado"></div>
+<div class="ph"><img src="images/campana/juan-camiseta-rosa.jpg" alt="Juan Cuadrado con camiseta rosa de la marca" style="object-position:50% 18%"></div>
 <div class="tx">
 <div class="cap" style="color:var(--acc)">Nuestra historia</div>
 <p>La idea de la marca nació de Juan Cuadrado, hijo de Marcela y una figura muy importante en Colombia. Por eso la marca representa y mantiene su legado siempre vivo. Para la marca, Juan es tres cosas: imagen, socio e inspiración.</p>
