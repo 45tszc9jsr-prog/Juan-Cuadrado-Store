@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo | Juan Cuadrado Store</title>
+<meta name="description" content="Polos, camisetas, jeans y más, con precios y tallas. Envíos a toda Colombia.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Catálogo | Juan Cuadrado Store">
+<meta property="og:description" content="Polos, camisetas, jeans y más, con precios y tallas. Envíos a toda Colombia.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:image" content="https://cuadradostore.vercel.app/images/campana/juan-polo-navy.jpg">
+<link rel="icon" href="/images/logo.svg">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/catalogo.css">
+<link rel="stylesheet" href="/tienda.css">
+</head>
+<body>
+<header class="site-header">
+<div class="side-nav"><button class="bag-button" type="button" onclick="openBag()" aria-label="Abrir bolsa de compras">Bolsa (<span id="bagN">0</span>)</button><a href="/#nosotros">Nosotros</a><a href="/#tiendas">Tiendas</a></div>
+<a class="brand" href="/" aria-label="Juan Cuadrado Store, inicio"><img src="/images/logo-horizontal.png" alt=""></a>
+<nav class="desktop-nav" aria-label="Navegación principal"><a href="/#coleccion">Colección</a><a href="/catalogo">Catálogo</a><a href="/#tecnologia">Tecnología</a><a href="/#historia">La marca</a></nav>
+<button class="menu-button" type="button" aria-expanded="false">Menú</button>
+<nav class="mobile-nav" aria-label="Navegación móvil"><a href="/#coleccion">Colección</a><a href="/catalogo">Catálogo</a><a href="/#tecnologia">Tecnología</a><a href="/#historia">La marca</a><a href="/#nosotros">Nosotros</a><a href="/#tiendas">Tiendas</a></nav>
+</header>
+<main>
+<section class="catalog" id="catalogo" aria-labelledby="ct">
+<div class="catalog-heading"><div><p class="section-index">La colección / Cuadrado Store</p><h2 id="ct">Encuentra tu<br><em>próximo movimiento.</em></h2></div><p>Prendas para tu día a día.<br>Elige tu talla y agrégala a tu bolsa.</p></div>
+<div class="catalog-tools"><div id="catalog-filters" role="group" aria-label="Filtrar prendas"></div><label class="catalog-search"><span>Buscar prendas</span><input id="catalog-q" type="search" placeholder="Nombre, color o referencia"></label></div>
+<p id="catalog-count" role="status"></p><div class="product-grid" id="product-grid"></div><div id="catalog-more"></div>
+<dialog id="product-dialog"><button type="button" class="product-close" aria-label="Cerrar ficha">✕</button><div class="product-dialog-body" id="product-body"></div></dialog>
+</section>
+</main>
+<footer>
+<img class="footer-logo" src="/images/logo-horizontal.png" alt="Juan Cuadrado">
+<div class="footer-center">
+<div class="contact-block"><h2>Contáctanos</h2><p>Cuadrado Store</p><address><span><b>⌖</b>Cra 56c # 49-54 oficina 1101 - Medellín, Colombia</span><span><b>⌖</b>Museo del Zócalo, Local 304 - Guatapé, Antioquia</span><a href="tel:+573007252054"><b>⌕</b>(+57) 300 725 2054 · 4084959</a><a href="mailto:grupojuancuadrado11@gmail.com"><b>✉</b>grupojuancuadrado11@gmail.com</a></address></div>
+<div class="social-block"><h2>Síguenos en</h2><div class="social-links"><a href="https://www.facebook.com/JuanCuadradoStore/" aria-label="Juan Cuadrado Store en Facebook">f</a><a href="https://www.instagram.com/cuadradostore/" aria-label="Juan Cuadrado Store en Instagram">◎</a></div></div>
+</div>
+<a class="back-top" href="#catalogo">Volver arriba ↑</a>
+</footer>
+<script src="/productos.js"></script>
+<script src="/tienda.js"></script>
+<script src="/catalogo.js"></script>
+</body>
+</html>

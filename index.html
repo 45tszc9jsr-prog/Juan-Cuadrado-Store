@@ -1,698 +1,87 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cuadrado Store | Ropa colombiana y moda urbana</title>
+<meta name="description" content="Polos, camisetas, jeans, mujer y niños. Ropa colombiana hecha en Medellín, con envíos a toda Colombia.">
+<meta name="theme-color" content="#0a0a0a">
 <meta property="og:title" content="Cuadrado Store | Ropa colombiana y moda urbana">
-<meta property="og:description" content="Polos, camisetas, jeans, mujer y niños. Hecho en Medellín, Colombia.">
+<meta property="og:description" content="Polos, camisetas, jeans, mujer y niños. Ropa colombiana hecha en Medellín, con envíos a toda Colombia.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:image" content="https://cuadradostore.vercel.app/images/campana/juan-polo-navy.jpg">
-<meta name="description" content="Juan Cuadrado Store: polos, camisetas, jeans y la línea MB by Juan Cuadrado. Hecho en Medellín, Colombia.">
-<link rel="icon" href="images/logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#1c1a17;--bg:#efebe4;--card:#e8e3da;--line:#d8d1c5;--soft:#e2dcd1;--mut:#77706a;--dark:#1f1c19;--dark2:#2b2723;--acc:#8a5a3c}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit;color:inherit}
-img{display:block}
-.disp{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.02}
-.cap{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
-.wrap{padding-left:32px;padding-right:32px}
-
-/* marquee */
-.mq{overflow:hidden;white-space:nowrap}
-.mq>div{display:inline-flex;animation:mq 38s linear infinite}
-.mq span{padding:0 28px}
-@keyframes mq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.mq>div{animation:none}}
-
-/* header */
-header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
-.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
-.nav{display:flex;gap:28px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.nav a{padding:22px 0;border-bottom:2px solid transparent}
-.nav a:hover{border-color:var(--ink)}
-.ic{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;cursor:pointer}
-.burger{display:none}
-
-/* hero */
-.hero{position:relative;display:grid;grid-template-columns:1.25fr 1fr 1fr;height:min(86vh,820px);background:var(--dark)}
-.hero>div{position:relative;overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%);pointer-events:none}
-.hero .txt{position:absolute;left:32px;right:32px;bottom:36px;color:#fff;pointer-events:none}
-.hero h1{font-size:clamp(40px,5vw,76px);margin:8px 0 0}
-.hero .ctas{display:flex;gap:10px;margin-top:22px;pointer-events:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid currentColor;cursor:pointer;background:none}
-.btn.solid{background:var(--bg);color:var(--ink);border-color:var(--bg)}
-.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-
-/* category tiles */
-.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:var(--bg)}
-.tile{position:relative;aspect-ratio:3/4.4;overflow:hidden;background:var(--soft)}
-.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.tile:hover img{transform:scale(1.04)}
-.tile .lb{position:absolute;left:16px;bottom:16px;right:16px;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:0}
-.tile .lb b{background:var(--bg);color:var(--ink) !important;padding:8px 12px;font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1}
-.tile .lb small{font-size:11px;font-weight:500;letter-spacing:.04em;background:var(--ink);color:var(--bg);padding:5px 12px}
-
-/* product card */
-.pc{position:relative;display:flex;flex-direction:column;background:var(--bg);cursor:pointer;border:0;padding:0;text-align:left;width:100%}
-.pc .im{position:relative;aspect-ratio:2/3;overflow:hidden;background:var(--card)}
-.pc .im img,.tile img,.mbig img,.mth img{mix-blend-mode:multiply}
-.pc .im img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .5s}
-.pc:hover .im img{transform:scale(1.035)}
-.pc .tag{position:absolute;top:10px;left:10px;background:var(--acc);color:#fff;font-size:10px;font-weight:700;letter-spacing:.12em;padding:5px 8px;text-transform:uppercase}
-.pc .qa{position:absolute;left:0;right:0;bottom:0;background:rgba(13,13,13,.92);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:13px;transform:translateY(100%);transition:transform .25s}
-.pc:hover .qa,.pc:focus-visible .qa{transform:none}
-.pc .meta{padding:12px 12px 22px;display:flex;flex-direction:column;gap:4px}
-.pc .nm{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;line-height:1.35}
-.pc .pr{font-size:14px;font-weight:700}
-.pc .sw{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
-.dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:inline-block;flex:none}
-
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 6px)/4);gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.rail>*{scroll-snap-align:start}
-
-/* collections */
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.col{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--dark)}
-.col img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.col:hover img{transform:scale(1.03)}
-.col .ct{position:absolute;left:0;right:0;bottom:0;padding:90px 24px 24px;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.7));display:flex;flex-direction:column;gap:4px}
-.col b{font-size:28px;font-weight:600;letter-spacing:-.01em}.col small{font-size:14px}
-@media (max-width:1000px){.cols{grid-template-columns:1fr}.col{aspect-ratio:4/5}}
-/* campaign */
-.camp{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#fff}
-.camp .ph{position:relative;min-height:640px;overflow:hidden}
-.camp .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.camp .tx{padding:64px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.camp h2{font-size:clamp(36px,3.6vw,56px);margin:0}
-
-/* catalog */
-.bar{position:sticky;top:64px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.tabs button{flex:none;height:56px;padding:0 16px;border:0;border-bottom:2px solid transparent;background:none;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--mut)}
-.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
-.tabs sup{font-weight:500;letter-spacing:0;margin-left:3px}
-.tools{display:flex;align-items:center;gap:8px}
-.chip{height:36px;padding:0 14px;border:1px solid var(--line);background:var(--bg);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
-.chip:hover{border-color:var(--ink)}
-select.chip{appearance:none;padding-right:30px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230d0d0d' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center}
-.panel{display:none;border-top:1px solid var(--line);padding:18px 32px 22px;gap:28px;flex-wrap:wrap}
-.panel.open{display:flex}
-.grp{display:flex;flex-direction:column;gap:10px;min-width:180px}
-.grp .opts{display:flex;flex-wrap:wrap;gap:6px;max-width:560px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--bg)}
-.grid.d2{grid-template-columns:repeat(2,1fr)}
-.grid.d6{grid-template-columns:repeat(6,1fr)}
-.empty{grid-column:1/-1;padding:80px 20px;text-align:center;color:var(--mut)}
-.prog{width:220px;height:2px;background:var(--line);margin:14px auto 18px}
-.prog i{display:block;height:100%;background:var(--ink)}
-
-/* modal */
-#modal{position:fixed;inset:0;z-index:60;display:none;background:rgba(0,0,0,.6)}
-#modal.on{display:block}
-.mbox{position:absolute;inset:24px;max-width:1180px;margin:0 auto;background:var(--bg);display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden}
-.mgal{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:12px;min-height:0}
-.mth{display:flex;flex-direction:column;gap:6px;overflow:auto}
-.mth button{position:relative;width:76px;height:100px;padding:0;border:1px solid var(--line);background:var(--bg);cursor:pointer;overflow:hidden;flex:none}
-.mth button[aria-current=true]{border:2px solid var(--ink)}
-.mth img{width:100%;height:100%;object-fit:cover}
-.mbig{position:relative;background:var(--card);min-height:0}
-.mbig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.minfo>*{flex-shrink:0}
-.minfo{padding:48px 40px;overflow:auto;display:flex;flex-direction:column;gap:18px;border-left:1px solid var(--line)}
-
-/* stores */
-.stores{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.store{position:relative;min-height:380px;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;overflow:hidden}
-.store .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#777;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.store>*:not(.ph){position:relative}
-
-footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
-
-@media (max-width:1000px){
- .wrap{padding-left:16px;padding-right:16px}
- .nav{display:none}.burger{display:inline-flex}
- .hero{grid-template-columns:1fr;height:78vh}.hero>div:nth-child(n+2):not(.txt):not(.shade){display:none}
- .tiles{grid-template-columns:repeat(2,1fr)}
- .tile .lb b{font-size:18px}
- .rail{grid-auto-columns:46%}
- .camp{grid-template-columns:1fr}.camp .ph{min-height:420px}.camp .tx{padding:40px 20px}
- .grid,.grid.d6{grid-template-columns:repeat(2,1fr)}.grid.d2{grid-template-columns:1fr}
- .dens6{display:none}
- .panel{padding:16px}
- .mbox{inset:0;grid-template-columns:1fr;overflow:auto}
- .mgal{display:flex;flex-direction:column}.mbig{aspect-ratio:3/4;width:100%}.mth{flex-direction:row;order:2;overflow-x:auto}
- .minfo{border-left:0;border-top:1px solid var(--line);padding:28px 20px}
- .stores{grid-template-columns:1fr}.store{min-height:380px}
- .bar{top:64px}
- .bar>.wrap{flex-wrap:wrap;gap:0 !important}.tabs{width:100%;border-bottom:1px solid var(--line)}.tools{width:100%;padding:8px 0}.tools select{flex:1}
- .hero h1{font-size:40px}.hero .btn{padding:0 16px;font-size:11px}
- h2.disp{font-size:32px !important}
- .minfo h3{font-size:26px !important}
-}
-
-/* nosotros / equipo */
-.story{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--card)}
-.story .ph{position:relative;min-height:620px;overflow:hidden}
-.story .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.story .tx{padding:72px 56px;display:flex;flex-direction:column;gap:22px;justify-content:center}
-.story p{font-size:16px;line-height:1.7;color:#3b3632;margin:0;max-width:560px}
-.words{display:flex;gap:10px;flex-wrap:wrap}
-.words span{border:1px solid var(--ink);padding:8px 16px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.quote{border-left:2px solid var(--acc);padding:4px 0 4px 20px;font-size:19px;line-height:1.5;font-weight:500;color:var(--ink);max-width:560px}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line)}
-.facts>div{background:var(--bg);padding:28px 32px}
-.facts b{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
-.facts span{font-size:14px;line-height:1.6;color:#4a443f}
-.team{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line)}
-.tm{background:var(--bg);display:flex;flex-direction:column}
-.tph{aspect-ratio:4/5;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.tph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.tm:hover .tph img{transform:scale(1.03)}
-.tph span{font-size:56px;font-weight:600;color:var(--bg);opacity:.9}
-.tin{padding:20px 20px 26px;display:flex;flex-direction:column;gap:10px}
-.av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:var(--bg);overflow:hidden}
-.av img{width:100%;height:100%;object-fit:cover}
-.tm .rl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.tm .nm2{font-size:20px;font-weight:600;letter-spacing:-.01em}
-.tm .wd{align-self:flex-start;background:var(--ink);color:var(--bg);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px}
-.tm p{margin:0;font-size:13.5px;line-height:1.6;color:#4a443f}
-/* instagram */
-.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
-.ig a{position:relative;aspect-ratio:1;overflow:hidden;background:var(--card)}
-.ig img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.ig a:hover img{transform:scale(1.05)}
-/* sizes + bag */
-.sizes{display:flex;flex-wrap:wrap;gap:6px}
-.sz{min-width:52px;height:44px;padding:0 12px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:600;cursor:pointer}
-.sz:hover{border-color:var(--ink)}
-.sz[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.qty{display:inline-flex;align-items:center;border:1px solid var(--line);height:44px}
-.qty button{width:40px;height:100%;border:0;background:none;font-size:18px;cursor:pointer}
-.qty span{min-width:28px;text-align:center;font-weight:600}
-#bagBtn{position:relative}
-#bagN{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 5px}
-#bag{position:fixed;inset:0;z-index:70;display:none}
-#bag.on{display:block}
-#bag .sh{position:absolute;inset:0;background:rgba(0,0,0,.45)}
-#bag .pn{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);display:flex;flex-direction:column}
-.bi{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px 24px;border-bottom:1px solid var(--line);align-items:start}
-.bi img{width:72px;height:96px;object-fit:cover;background:var(--card);mix-blend-mode:multiply}
-#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:14px 22px;font-size:13px;font-weight:600;z-index:80;transition:transform .3s;display:flex;gap:16px;align-items:center}
-#toast.on{transform:translateX(-50%) translateY(0)}
-@media (max-width:1000px){
- .story{grid-template-columns:1fr}.story .ph{min-height:420px}.story .tx{padding:40px 20px}
- .facts{grid-template-columns:1fr}.facts>div{padding:22px 16px}
- .team{grid-template-columns:repeat(2,1fr)}.tin{padding:16px 12px 20px}.tm p{font-size:12.5px}
- .ig{grid-template-columns:repeat(3,1fr)}
-}
-
-/* checkout */
-#co{position:fixed;inset:0;z-index:75;background:var(--bg);display:none;overflow:auto}
-#co.on{display:block}
-.cohd{display:flex;justify-content:space-between;align-items:center;height:64px;border-bottom:1px solid var(--line)}
-.demo{background:var(--acc);color:#fff;font-size:12px;font-weight:600;text-align:center;padding:9px 16px;letter-spacing:.02em}
-.cog{display:grid;grid-template-columns:1.3fr 1fr;max-width:1180px;margin:0 auto}
-.cof{padding:40px 48px 64px}
-.cos{background:var(--card);padding:40px 40px 64px;border-left:1px solid var(--line)}
-.steps{display:flex;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:28px;flex-wrap:wrap}
-.steps b{color:var(--ink)}
-.fld{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600}
-.fld input,.fld select{height:48px;border:1px solid var(--line);background:#fff;padding:0 14px;font:inherit;font-weight:400;font-size:15px}
-.fld input:focus,.fld select:focus{outline:2px solid var(--ink);outline-offset:-1px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.opt{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:#fff;padding:16px;cursor:pointer}
-.opt:has(input:checked){border:2px solid var(--ink);padding:15px}
-.opt input{accent-color:#1c1a17;width:18px;height:18px}
-.opt .t{flex:1;font-size:14px;line-height:1.4}.opt .t small{display:block;color:var(--mut);font-size:12px}
-.pm{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 8px;border:1px solid var(--line);font-size:10px;font-weight:800;letter-spacing:.04em;background:var(--bg)}
-.sumr{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
-@media (max-width:1000px){.cog{grid-template-columns:1fr}.cof{padding:28px 16px 40px}.cos{padding:28px 16px;border-left:0;border-top:1px solid var(--line);order:-1}.row2{grid-template-columns:1fr}}
-#mnav{display:none;position:fixed;inset:64px 0 0;background:var(--bg);z-index:39;padding:20px 16px;flex-direction:column}
-#mnav.on{display:flex}
-#mnav a{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2;padding:6px 0;border-bottom:1px solid var(--line)}
-</style>
+<link rel="icon" href="/images/logo.svg">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/catalogo.css">
+<link rel="stylesheet" href="/tienda.css">
 </head>
 <body>
-
-<div class="mq" style="background:var(--ink);color:#fff;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:10px 0" aria-label="Avisos">
-<div><span>Envíos a toda Colombia</span><span>✦</span><span>Asesoría de tallas por WhatsApp 300 725 2054</span><span>✦</span><span>Nueva tienda en Guatapé: Museo del Zócalo, Local 304</span><span>✦</span><span>Colección 2026 ya disponible</span><span>✦</span><span>Envíos a toda Colombia</span><span>✦</span><span>Asesoría de tallas por WhatsApp 300 725 2054</span><span>✦</span><span>Nueva tienda en Guatapé: Museo del Zócalo, Local 304</span><span>✦</span><span>Colección 2026 ya disponible</span><span>✦</span></div>
-</div>
-
-<header>
-<div class="hd wrap">
-<div style="display:flex;align-items:center;gap:6px">
-<button class="ic burger" aria-label="Menú" onclick="toggleNav()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-<nav class="nav" aria-label="Principal">
-<a href="#catalogo" onclick="go('Polos')">Polos</a><a href="#catalogo" onclick="go('Camisetas')">Camisetas</a><a href="#catalogo" onclick="go('Jeans')">Jeans</a><a href="#catalogo" onclick="go('Pantalones')">Pantalones</a><a href="#catalogo" onclick="go('Mujer')">Mujer</a><a href="#catalogo" onclick="go('Niños')">Niños</a>
-</nav>
-</div>
-<a href="#" aria-label="Juan Cuadrado Store, inicio" style="display:flex;align-items:center"><img src="images/logo.svg" alt="Juan Cuadrado" style="height:40px;width:auto"></a>
-<div style="display:flex;justify-content:flex-end;align-items:center">
-<a class="nav" href="#nosotros" style="margin-right:22px">Nosotros</a><a class="nav" href="#tiendas" style="margin-right:14px">Tiendas</a>
-<a class="ic" href="#catalogo" onclick="setTimeout(function(){$('q').focus()},400)" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
-<a class="ic" href="https://www.instagram.com/cuadradostore/" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/></svg></a>
-<button class="ic" id="bagBtn" aria-label="Bolsa de compras" onclick="openBag()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.7"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span id="bagN">0</span></button>
-</div>
-</div>
+<header class="site-header">
+<div class="side-nav"><button class="bag-button" type="button" onclick="openBag()" aria-label="Abrir bolsa de compras">Bolsa (<span id="bagN">0</span>)</button><a href="#nosotros">Nosotros</a><a href="#tiendas">Tiendas</a></div>
+<a class="brand" href="#inicio" aria-label="Juan Cuadrado Store, inicio"><img src="/images/logo-horizontal.png" alt=""></a>
+<nav class="desktop-nav" aria-label="Navegación principal"><a href="#coleccion">Colección</a><a href="/catalogo">Catálogo</a><a href="#tecnologia">Tecnología</a><a href="#historia">La marca</a></nav>
+<button class="menu-button" type="button" aria-expanded="false">Menú</button>
+<nav class="mobile-nav" aria-label="Navegación móvil"><a href="#coleccion">Colección</a><a href="/catalogo">Catálogo</a><a href="#tecnologia">Tecnología</a><a href="#historia">La marca</a><a href="#nosotros">Nosotros</a><a href="#tiendas">Tiendas</a></nav>
 </header>
-<div id="mnav"><a href="#catalogo" onclick="go('Polos');toggleNav()">Polos</a><a href="#catalogo" onclick="go('Camisetas');toggleNav()">Camisetas</a><a href="#catalogo" onclick="go('Jeans');toggleNav()">Jeans</a><a href="#catalogo" onclick="go('Pantalones');toggleNav()">Pantalones</a><a href="#catalogo" onclick="go('Mujer');toggleNav()">Mujer</a><a href="#catalogo" onclick="go('Niños');toggleNav()">Niños</a><a href="#nosotros" onclick="toggleNav()">Nosotros</a><a href="#equipo" onclick="toggleNav()">Nuestro equipo</a><a href="#tiendas" onclick="toggleNav()">Tiendas</a></div>
-
 <main>
-<section class="hero" aria-label="Colección 2026">
-<div><img src="images/campana/juan-polo-navy.jpg" alt="Juan Cuadrado con polo azul navy de la colección 2026" style="object-position:50% 22%"></div>
-<div><img src="images/n088-1.jpg" alt="Polo blanca Juan Cuadrado"></div>
-<div><img src="images/campana/denim.jpg" alt="Jean carpintero Juan Cuadrado en una estación de metro"></div>
-<div class="shade"></div>
-<div class="txt">
-<div class="cap" style="opacity:.85">Colección 2026 · Hecho en Medellín</div>
-<h1 class="disp">Somos movimiento</h1>
-<div class="ctas"><a class="btn solid" href="#catalogo" onclick="go('Todo')">Ver colección</a><a class="btn" href="#catalogo" onclick="go('Polos')">Polos desde $120.000</a></div>
-</div>
+<section class="hero" id="inicio" aria-label="Somos movimiento">
+<img class="hero-image" src="/images/campana/juan-polo-navy.jpg" alt="Juan Cuadrado con un polo azul oscuro de la colección Essentials"><div class="hero-shade"></div>
+<div class="hero-content"><p class="eyebrow">Colección 2026 · Essentials</p><h1>Somos<br><em>movimiento</em></h1><a class="text-link" href="#coleccion">Descubrir la colección <span>↘</span></a></div>
+<p class="hero-side">Diseñada para moverse contigo</p><div class="motion-line"></div>
 </section>
+<section class="intro reveal" id="historia"><p class="section-index">01 / La marca</p><div class="intro-copy"><h2>Del ritmo de la cancha<br>al ritmo de <em>todos los días</em></h2><p>Juan Cuadrado Store nace del movimiento. Prendas contemporáneas que combinan identidad, comodidad y versatilidad para acompañarte dentro y fuera de tu rutina.</p></div></section>
+<section class="collections" id="coleccion" aria-label="Colecciones de ropa colombiana">
+<article class="collection-card collection-card--wide reveal"><img class="" src="/images/campana/urban.jpg" alt="Camiseta para hombre de la colección Urban"><div class="card-overlay"></div><div class="card-copy"><p>01</p><h3>Urban</h3><span>La ciudad también es movimiento</span></div><a href="/catalogo?c=Camisetas" aria-label="Comprar Urban"></a></article>
+<article class="collection-card  reveal"><img class="heritage-image" src="/images/campana/juan-camiseta-rosa.jpg" alt="Juan Cuadrado con una camiseta rosada de la colección Heritage"><div class="card-overlay"></div><div class="card-copy"><p>02</p><h3>Heritage</h3><span>Clásicos con una nueva energía</span></div><a href="/catalogo?c=Polos" aria-label="Comprar Heritage"></a></article>
+<article class="collection-card  reveal"><img class="" src="/images/campana/lifestyle.jpg" alt="Moda para mujer de la colección Lifestyle"><div class="card-overlay"></div><div class="card-copy"><p>03</p><h3>Lifestyle</h3><span>Tu estilo, en cada momento</span></div><a href="/catalogo?c=Mujer" aria-label="Comprar Lifestyle"></a></article>
+</section>
+<section class="technology" id="tecnologia">
+<div class="tech-heading reveal"><p class="section-index">02 / Tecnología</p><h2>La tecnología no siempre se ve. <em>Se siente</em></h2></div>
+<div class="tech-visual reveal"><img src="/images/campana/heritage-detail.jpg" alt="Detalle de textura y bordado de una prenda Juan Cuadrado"><span class="tech-marker marker-one">01</span><span class="tech-marker marker-two">02</span><span class="tech-marker marker-three">03</span></div>
+<div class="tech-list reveal"><article><span>01</span><h3>Diseño funcional</h3><p>Cada corte y cada detalle responden a una forma de vivir activa.</p></article><article><span>02</span><h3>Confort cotidiano</h3><p>Prendas pensadas para acompañar el cuerpo durante todo el día.</p></article><article><span>03</span><h3>Versatilidad real</h3><p>Del trabajo al descanso, de la ciudad al próximo destino.</p></article></div>
+</section>
+<section class="editorial-grid">
+<figure class="reveal"><img src="/images/campana/denim.jpg" alt="Jean Juan Cuadrado en una estación urbana"><figcaption>Urban / Denim</figcaption></figure>
+<div class="editorial-statement reveal"><p>Prendas hechas para avanzar</p><span>Worldwide · Since 1988</span></div>
+<figure class="reveal"><img src="/images/campana/heritage.jpg" alt="Detalle de polo blanco Juan Cuadrado"><figcaption>Heritage / Polo</figcaption></figure>
+</section>
+<section class="feature-story"><div class="feature-image reveal"><img src="/images/campana/essentials-red.jpg" alt="Polo rojo Juan Cuadrado sobre una mesa al aire libre"></div>
+<div class="feature-copy reveal"><p class="section-index">03 / Essentials</p><h2>Lo esencial<br>nunca se queda <em>quieto</em></h2><p>Una colección de básicos elevados para combinar, repetir y hacer propios.</p><div><a class="text-link" href="/catalogo">Explorar Essentials <span>↗</span></a></div></div></section>
 
-<div class="mq" style="font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:18px 0;border-bottom:1px solid var(--line)" aria-hidden="true">
-<div><span>Polos</span><span>✦</span><span>Camisetas</span><span>✦</span><span>Jeans</span><span>✦</span><span>MB by Juan Cuadrado</span><span>✦</span><span>La firma Cdo.</span><span>✦</span><span>Polos</span><span>✦</span><span>Camisetas</span><span>✦</span><span>Jeans</span><span>✦</span><span>MB by Juan Cuadrado</span><span>✦</span><span>La firma Cdo.</span><span>✦</span></div>
-</div>
-
-<section class="tiles" aria-label="Categorías">
-<a class="tile" href="#catalogo" onclick="go('Polos')"><img src="images/n046-1.jpg" alt=""><div class="lb"><b style="color:#fff">Polos</b><small>Desde $120.000</small></div></a>
-<a class="tile" href="#catalogo" onclick="go('Camisetas')"><img src="images/n034-1.jpg" alt=""><div class="lb"><b style="color:#fff">Camisetas</b><small>Desde $100.000</small></div></a>
-<a class="tile" href="#catalogo" onclick="go('Jeans')"><img src="images/n169-1.jpg" alt=""><div class="lb"><b>Jeans</b><small>Desde $130.000</small></div></a>
-<a class="tile" href="#catalogo" onclick="go('Pantalones')"><img src="images/p51-1.jpg" alt=""><div class="lb"><b>Pantalones</b><small>Desde $99.000</small></div></a>
-<a class="tile" href="#catalogo" onclick="go('Mujer')"><img src="images/n180-1.jpg" alt=""><div class="lb"><b>Mujer</b><small>MB by Juan Cuadrado</small></div></a>
-<a class="tile" href="#catalogo" onclick="go('Niños')"><img src="images/kp01-1.jpg" alt=""><div class="lb"><b>Niños</b><small>Desde $50.000</small></div></a>
-</section>
-
-<section class="wrap" style="padding-top:72px;text-align:center">
-<div class="cap" style="color:var(--acc)">Bienvenido a Juan Cuadrado</div>
-<p style="font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-.01em;line-height:1.4;max-width:760px;margin:14px auto 0">“Los invito a que estén bienvenidos a conocer nuestra marca. Es de buena calidad y quedarán enamorados.”</p>
-<div style="font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:12px">Marcela · Dueña</div>
-</section>
-<section id="nuevo" style="padding:64px 0 8px">
-<div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;gap:16px">
-<div><div class="cap" style="color:var(--mut)">Recién llegado</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Lo nuevo</h2></div>
-<div style="display:flex;gap:6px"><button class="ic" style="border:1px solid var(--ink)" aria-label="Anterior" onclick="railBy(-1)">←</button><button class="ic" style="border:1px solid var(--ink)" aria-label="Siguiente" onclick="railBy(1)">→</button></div>
-</div>
-<div class="rail" id="newIn"></div>
-</section>
-
-<section id="colecciones" style="padding-top:72px" aria-label="Colecciones">
-<div class="wrap" style="margin-bottom:22px"><div class="cap" style="color:var(--mut)">Colecciones</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Del ritmo de la cancha al de todos los días</h2></div>
-<div class="cols">
-<a class="col" href="#catalogo" onclick="go('Camisetas')"><img loading="lazy" src="images/campana/urban.jpg" alt="Camiseta para hombre de la colección Urban"><span class="ct"><b>Urban</b><small>La ciudad también es movimiento</small></span></a>
-<a class="col" href="#catalogo" onclick="go('Polos')"><img loading="lazy" src="images/campana/heritage.jpg" alt="Detalle de polo blanca con la firma Cdo."><span class="ct"><b>Heritage</b><small>Clásicos con una nueva energía</small></span></a>
-<a class="col" href="#catalogo" onclick="go('Mujer')"><img loading="lazy" src="images/campana/lifestyle.jpg" alt="Moda para mujer de la colección Lifestyle"><span class="ct"><b>Lifestyle</b><small>Tu estilo, en cada momento</small></span></a>
-</div>
-</section>
-
-<section class="camp" style="margin-top:72px">
-<div class="ph"><img src="images/n044-1.jpg" alt="Polo negra con ribete rojo"></div>
-<div class="tx">
-<div class="cap" style="color:#aaa">Campaña 2026</div>
-<div>
-<h2 class="disp">La firma<br>Cdo.</h2>
-<p style="font-size:17px;line-height:1.55;color:#cfcfcf;max-width:440px;margin:22px 0 30px">Tela piqué, con bordados y estampados, la firma Cdo. que ya es nuestra y nuestro logo principal: la C. Más de 90 polos en la colección, a $120.000 cada uno.</p>
-<a class="btn solid" href="#catalogo" onclick="go('Polos')">Comprar polos</a>
-</div>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid #333;padding-top:24px;font-size:13px;color:#bbb;line-height:1.5">
-<div><b style="color:#fff;display:block;margin-bottom:4px">Diseño funcional</b>Cada corte responde a una vida activa.</div>
-<div><b style="color:#fff;display:block;margin-bottom:4px">Confort cotidiano</b>Pensadas para todo el día.</div>
-<div><b style="color:#fff;display:block;margin-bottom:4px">Versatilidad real</b>Del trabajo al próximo destino.</div>
-</div>
-</div>
-</section>
-
-<section id="catalogo" style="padding-top:72px;scroll-margin-top:0">
-<div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap">
-<div><div class="cap" style="color:var(--mut)">Tienda</div><h2 class="disp" style="font-size:40px;margin:6px 0 0" id="catT">Toda la colección</h2></div>
-<label style="position:relative;flex:0 1 320px"><span class="cap" style="position:absolute;left:-9999px">Buscar</span>
-<input id="q" type="search" placeholder="Buscar color, ref o prenda…" oninput="S.q=this.value;S.lim=24;render()" style="width:100%;height:44px;border:0;border-bottom:1.5px solid var(--ink);font-family:inherit;font-size:14px;padding:0 4px;outline:none;background:transparent"></label>
-</div>
-<div class="bar">
-<div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-<div class="tabs" id="tabs" role="group" aria-label="Categoría"></div>
-<div class="tools">
-<button class="chip" id="fbtn" aria-expanded="false" onclick="togglePanel()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtrar<span id="fcount"></span></button>
-<select class="chip" id="sort" aria-label="Ordenar" onchange="S.sort=this.value;render()"><option value="rel">Destacados</option><option value="new">Lo más nuevo</option><option value="pa">Precio: menor a mayor</option><option value="pd">Precio: mayor a menor</option></select>
-<button class="chip dens6" aria-label="Vista de 6 columnas" onclick="dens('d6')">▦</button>
-<button class="chip" aria-label="Vista grande" onclick="dens('d2')">▢</button>
-</div>
-</div>
-<div class="panel" id="panel">
-<div class="grp"><div class="cap">Color</div><div class="opts" id="fColor"></div></div>
-<div class="grp" id="gFit"><div class="cap">Fit</div><div class="opts" id="fFit"></div></div>
-<div class="grp" id="gFin"><div class="cap">Acabado</div><div class="opts" id="fFin"></div></div>
-<div class="grp" style="justify-content:flex-end"><button class="chip" onclick="clearF()">Limpiar filtros</button></div>
-</div>
-</div>
-<div class="wrap" style="padding-top:14px;padding-bottom:14px;font-size:12px;color:var(--mut)" id="cnt"></div>
-<div class="grid" id="grid"></div>
-<div id="more" style="text-align:center;padding:40px 16px 8px"></div>
-</section>
-
-<section id="nosotros" style="padding-top:88px;scroll-margin-top:64px">
-<div class="wrap" style="margin-bottom:22px"><div class="cap" style="color:var(--mut)">Nosotros</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Fe, amor y perseverancia</h2></div>
-<div class="story">
-<div class="ph"><img src="images/campana/juan-camiseta-rosa.jpg" alt="Juan Cuadrado con camiseta rosa de la marca" style="object-position:50% 18%"></div>
-<div class="tx">
-<div class="cap" style="color:var(--acc)">Nuestra historia</div>
-<p>La idea de la marca nació de Juan Cuadrado, hijo de Marcela y una figura muy importante en Colombia. Por eso la marca representa y mantiene su legado siempre vivo. Para la marca, Juan es tres cosas: imagen, socio e inspiración.</p>
-<p>Marcela, su mamá y dueña de la marca, siempre creyó en ella, y la ve también como una forma de generar empleo. El momento más difícil fue el COVID: hubo muchos problemas, pero con el gran equipo que tenía llegaron a buenos resultados.</p>
-<div class="quote">“Esto para mí fue un reto que no fue fácil. En el camino pasé muchos tropiezos, pero nunca me rendí, porque trabajando con amor, perseverancia y dedicación podría lograrlo.”<div style="font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:10px">Marcela · Dueña</div></div>
-<div class="words"><span>Fe</span><span>Amor</span><span>Perseverancia</span></div>
-</div>
-</div>
-<div class="facts">
-<div><b>100% colombiana</b><span>Hecha por familias y madres colombianas.</span></div>
-<div><b>Clásica con identidad</b><span>Ropa clásica en fit empresarial, clásico y slim. La parte gráfica está muy cuidada para un resultado sobrio, y Cdo. es la abreviación de Cuadrado.</span></div>
-<div><b>Para toda la familia</b><span>Empezamos con adultos jóvenes, luego llegó un estilo más urbano y juvenil, después MB by Juan Cuadrado para completar la marca de hombre y mujer, y luego la línea de niños.</span></div>
-</div>
-<div class="wrap" style="padding-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:end">
-<div><div class="cap" style="color:var(--mut);margin-bottom:8px">Hacia dónde vamos</div><div style="font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.35;max-width:560px">En cinco años queremos estar posicionados a nivel nacional y llegar a cada rincón de Colombia.</div></div>
-</div>
-</section>
-
-<section id="equipo" style="padding-top:88px;scroll-margin-top:64px">
-<div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px">
-<div><div class="cap" style="color:var(--mut)">Una familia detrás de cada prenda</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Conoce a nuestro equipo</h2></div>
-</div>
-<div class="team" id="team"></div>
-</section>
-
-<section id="tiendas" style="padding-top:88px">
-<div class="wrap" style="margin-bottom:22px"><div class="cap" style="color:var(--mut)">Visítanos</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Nuestras tiendas</h2></div>
-<div class="stores">
-<div class="store">
-<div class="cap" style="color:#bbb">Sede principal</div>
-<div class="disp" style="font-size:40px;margin:8px 0 12px">Medellín</div>
-<div style="font-size:14px;line-height:1.6;color:#bbb;margin-bottom:6px">Una ciudad con muchas oportunidades a nivel empresarial.</div>
-<div style="font-size:14px;line-height:1.6;color:#ddd;margin-bottom:20px">Cra. 56c #49-54, Oficina 1101 · Edificio Bitania 2, La Candelaria</div>
-<div><a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=Cra.+56c+%2349-54+Edificio+Bitania+2+La+Candelaria+Medell%C3%ADn">Cómo llegar</a></div>
-</div>
-<div class="store" style="background:var(--dark2)">
-<div><span style="background:var(--bg);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.14em;padding:6px 10px;text-transform:uppercase">Primera tienda oficial</span></div>
-<div class="disp" style="font-size:40px;margin:14px 0 12px">Guatapé</div>
-<div style="font-size:14px;line-height:1.6;color:#bbb;margin-bottom:6px">Un centro comercial e histórico nuevo e innovador: el mejor lugar para abrir nuestro primer almacén.</div>
-<div style="font-size:14px;line-height:1.6;color:#ddd;margin-bottom:20px">Museo del Zócalo, Local 304 · Guatapé, Antioquia</div>
-<div><a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=Museo+del+Z%C3%B3calo+Guatap%C3%A9">Cómo llegar</a></div>
-</div>
-</div>
-</section>
-
-<section id="instagram" style="padding-top:88px">
-<div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px">
-<div><div class="cap" style="color:var(--mut)">Instagram</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">@cuadradostore</h2></div>
-<a class="btn dark" href="https://www.instagram.com/cuadradostore/" target="_blank" rel="noopener">Síguenos en Instagram</a>
-</div>
-<div class="ig">
-<a href="https://www.instagram.com/cuadradostore/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img loading="lazy" src="images/n059-1.jpg" alt=""></a>
-<a href="https://www.instagram.com/cuadradostore/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img loading="lazy" src="images/n034-1.jpg" alt=""></a>
-<a href="https://www.instagram.com/cuadradostore/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img loading="lazy" src="images/n062-1.jpg" alt=""></a>
-<a href="https://www.instagram.com/cuadradostore/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img loading="lazy" src="images/n044-1.jpg" alt=""></a>
-<a href="https://www.instagram.com/cuadradostore/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img loading="lazy" src="images/n088-1.jpg" alt=""></a>
-<a href="https://www.instagram.com/cuadradostore/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img loading="lazy" src="images/n046-1.jpg" alt=""></a>
-</div>
-</section>
-
-<section class="wrap" style="padding-top:88px;padding-bottom:88px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:end">
-<h2 class="disp" style="font-size:clamp(32px,3.4vw,48px);margin:0">Únete al<br>club Cuadrado</h2>
-<div><p style="font-size:15px;color:#444;margin:0 0 18px;line-height:1.55">Lanzamientos, restocks y novedades de nuestras tiendas, primero en tu correo.</p>
-<form style="display:flex;border-bottom:1.5px solid var(--ink)" onsubmit="event.preventDefault();this.innerHTML='<div style=&quot;padding:14px 0;font-weight:600&quot;>¡Listo! Ya eres parte del club.</div>'">
-<label for="em" style="position:absolute;left:-9999px">Correo electrónico</label>
-<input id="em" type="email" required placeholder="Tu correo electrónico" style="flex:1;min-width:0;height:52px;border:0;font-family:inherit;font-size:15px;outline:none;background:transparent">
-<button type="submit" style="border:0;background:none;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer">Suscribirme →</button>
-</form></div>
-</section>
+<!-- Información añadida -->
+<section class="feature-story flip" id="nosotros"><div class="feature-image reveal"><img src="/images/team/marcela.jpg" alt="Marcela, dueña de la marca"></div>
+<div class="feature-copy reveal"><p class="section-index">04 / Nuestra historia</p><h2>Fe, amor y <em>perseverancia</em></h2>
+<p style="max-width:520px;margin-bottom:22px">La idea de la marca nació de Juan Cuadrado, hijo de Marcela y una figura muy importante en Colombia. Por eso la marca representa y mantiene su legado siempre vivo. Para la marca, Juan es tres cosas: imagen, socio e inspiración.</p>
+<p style="max-width:520px">Marcela, su mamá y dueña de la marca, siempre creyó en ella, y la ve también como una forma de generar empleo. El momento más difícil fue el COVID: hubo muchos problemas, pero con el gran equipo que tenía llegaron a buenos resultados.</p>
+<blockquote>“Esto para mí fue un reto que no fue fácil. En el camino pasé muchos tropiezos, pero nunca me rendí, porque trabajando con amor, perseverancia y dedicación podría lograrlo.”</blockquote><cite>Marcela · Dueña</cite></div></section>
+<section class="story-more reveal"><article><h3>100% colombiana</h3><p>Hecha por familias y madres colombianas.</p></article><article><h3>Clásica con identidad</h3><p>Ropa clásica en fit empresarial, clásico y slim. La parte gráfica está muy cuidada para un resultado sobrio, y Cdo. es la abreviación de Cuadrado.</p></article><article><h3>Para toda la familia</h3><p>Empezamos con adultos jóvenes, luego llegó un estilo más urbano y juvenil, después MB by Juan Cuadrado para completar la marca de hombre y mujer, y luego la línea de niños.</p></article></section>
+<section class="technology" id="equipo"><div class="tech-heading reveal"><p class="section-index">05 / Nuestro equipo</p><h2>Una familia detrás de <em>cada prenda</em></h2></div>
+<div class="team-grid">
+<article class="team-card"><div class="ph"><img loading="lazy" src="/images/team/marcela.jpg" alt="Marcela"></div><h3>Marcela</h3><div class="role">Dueña</div><p>Su momento más difícil fue cuando iban a cerrar la marca. Lo que más le gusta: compartir con un gran equipo de trabajo. Su recuerdo favorito: la primera vez en Colombiamoda.</p></article>
+<article class="team-card"><div class="ph"><img loading="lazy" src="/images/team/camila.jpg" alt="Camila"></div><h3>Camila</h3><div class="role">Administradora · 5 años</div><p>Lo que más valora es la calidad humana de la empresa. Su recuerdo favorito: el primer Colombiamoda de la marca.</p></article>
+<article class="team-card"><div class="ph"><img loading="lazy" src="/images/team/hernan.jpg" alt="Hernán"></div><h3>Hernán</h3><div class="role">Diseñador · 4 años</div><p>Se encarga de toda la parte gráfica. Lo que lo enorgullece: ver cómo creció la producción. Para él, el diseño es la clave de la marca.</p></article>
+<article class="team-card"><div class="ph"><img loading="lazy" src="/images/team/daniela.jpg" alt="Daniela"></div><h3>Daniela</h3><div class="role">Auxiliar contable · 3 años</div><p>Lo que más le gusta es el ambiente laboral y el trabajo de los empleados en familia. Su recuerdo favorito: el viaje de empresa.</p></article>
+<article class="team-card"><div class="ph"><img loading="lazy" src="/images/team/edwin.jpg" alt="Edwin"></div><h3>Edwin</h3><div class="role">Jefe de bodega · 6 años</div><p>Lo que lo marca: el cariño y el trato diferente. Cada cosa que hacemos, la hacemos con mucho amor.</p></article>
+<article class="team-card"><div class="ph"><img loading="lazy" src="/images/team/angi.jpg" alt="Angi"></div><h3>Angi</h3><div class="role">Asesora de ventas · 5 años</div><p>Disfruta un ambiente libre, con autonomía y sin presión. Para ella lo especial es la calidad, pensada en lo que el cliente quiere.</p></article>
+<article class="team-card"><div class="ph"><img loading="lazy" src="/images/team/paula.jpg" alt="Paula"></div><h3>Paula</h3><div class="role">Vendedora · 4 años</div><p>Lo que más le gusta es relacionarse con la gente. Recuerda que al principio no se sentía animada, y una clienta la ayudó a ver que sí era capaz; eso la alentó mucho. En un momento personal difícil, la empresa la acogió y la trató muy bien, y ahí se dio cuenta de lo bonito que es este lugar. Para ella, lo que hace diferente a la marca es el carisma y el sentido de pertenencia, que se nota cada vez que se vende.</p></article>
+<article class="team-card"><div class="ph"><img loading="lazy" src="/images/team/eliana.jpg" alt="Eliana"></div><h3>Eliana</h3><div class="role">Contadora · 6 años</div><p>Le encanta el ambiente de trabajo. Para ella, la dedicación, el trabajo y la felicidad del equipo son un reflejo de la marca.</p></article>
+<article class="team-card"><div class="ph">W</div><h3>Willmar</h3><div class="role">Bodega · 3 años</div><p>Lo que más le gusta son las personas de la empresa y seguir aprendiendo cosas nuevas. Su recuerdo favorito: el viaje de empresa a México.</p></article>
+</div></section>
+<section class="intro reveal" id="tiendas" style="padding-bottom:clamp(50px,6vw,90px)"><p class="section-index">06 / Tiendas</p><div class="intro-copy"><h2>Ven a <em>conocernos</em></h2></div></section>
+<section class="stores"><div class="store yellow reveal"><p class="eyebrow">Primera tienda oficial</p><div><h3>Guatapé</h3><p>Un centro comercial e histórico nuevo e innovador: el mejor lugar para abrir nuestro primer almacén.</p><p>Museo del Zócalo, Local 304 · Guatapé, Antioquia</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Museo+del+Z%C3%B3calo+Guatap%C3%A9">Cómo llegar <span>↗</span></a></div></div>
+<div class="store reveal"><p class="eyebrow">Sede principal</p><div><h3>Medellín</h3><p>Una ciudad con muchas oportunidades a nivel empresarial.</p><p>Cra. 56c #49-54, Oficina 1101 · Edificio Bitania 2, La Candelaria</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Cra.+56c+%2349-54+Edificio+Bitania+2+La+Candelaria+Medell%C3%ADn">Cómo llegar <span>↗</span></a></div></div></section>
 </main>
-
-<footer style="background:var(--ink);color:#fff">
-<div class="wrap" style="padding-top:64px;padding-bottom:28px">
-<div style="display:flex;flex-wrap:wrap;gap:56px;justify-content:space-between">
-<div style="max-width:320px"><img src="images/logo-light.svg" alt="Juan Cuadrado" style="height:56px;width:auto"><p style="color:#aaa;font-size:13px;line-height:1.7;margin-top:14px">Cra. 56c #49-54, Oficina 1101<br>Edificio Bitania 2, La Candelaria, Medellín<br>(+57) 300 725 2054 · 4084959<br>grupojuancuadrado11@gmail.com</p></div>
-<div style="display:flex;flex-wrap:wrap;gap:56px;font-size:13px;line-height:2.2">
-<div><div class="cap" style="color:#777;margin-bottom:6px">Comprar</div><a href="#catalogo" onclick="go('Polos')" style="display:block">Polos</a><a href="#catalogo" onclick="go('Camisetas')" style="display:block">Camisetas</a><a href="#catalogo" onclick="go('Jeans')" style="display:block">Jeans</a><a href="#catalogo" onclick="go('Mujer')" style="display:block">Mujer</a><a href="#catalogo" onclick="go('Niños')" style="display:block">Niños</a></div>
-<div><div class="cap" style="color:#777;margin-bottom:6px">Ayuda</div><a href="https://wa.me/573007252054" style="display:block">Tallas y disponibilidad</a><a href="https://wa.me/573007252054" style="display:block">Contacto</a><a href="#tiendas" style="display:block">Tiendas</a></div>
-<div><div class="cap" style="color:#777;margin-bottom:6px">Síguenos</div><a href="https://www.instagram.com/cuadradostore/" style="display:block">Instagram</a><a href="https://www.facebook.com/JuanCuadradoStore/" style="display:block">Facebook</a><a href="https://wa.me/573007252054" style="display:block">WhatsApp</a></div>
+<footer>
+<img class="footer-logo" src="/images/logo-horizontal.png" alt="Juan Cuadrado">
+<div class="footer-center">
+<div class="contact-block"><h2>Contáctanos</h2><p>Cuadrado Store</p><address><span><b>⌖</b>Cra 56c # 49-54 oficina 1101 - Medellín, Colombia</span><span><b>⌖</b>Museo del Zócalo, Local 304 - Guatapé, Antioquia</span><a href="tel:+573007252054"><b>⌕</b>(+57) 300 725 2054 · 4084959</a><a href="mailto:grupojuancuadrado11@gmail.com"><b>✉</b>grupojuancuadrado11@gmail.com</a></address></div>
+<div class="social-block"><h2>Síguenos en</h2><div class="social-links"><a href="https://www.facebook.com/JuanCuadradoStore/" aria-label="Juan Cuadrado Store en Facebook">f</a><a href="https://www.instagram.com/cuadradostore/" aria-label="Juan Cuadrado Store en Instagram">◎</a></div></div>
 </div>
-</div>
-<div style="border-top:1px solid #3a352f;margin-top:20px;padding-top:18px;font-size:12px;color:#777;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>© 2026 Grupo Juan Cuadrado S.A.S.</span><span>Precios de venta al detal 2026 en pesos colombianos (COP)</span></div>
-</div>
+<a class="back-top" href="#inicio">Volver arriba ↑</a>
 </footer>
-
-<div id="bag" role="dialog" aria-modal="true" aria-label="Bolsa de compras"><div class="sh" onclick="closeBag()"></div><div class="pn" id="bagPn"></div></div>
-<div id="co" role="dialog" aria-modal="true" aria-label="Finalizar compra"></div>
-<div id="toast" role="status" aria-live="polite"></div>
-<div id="modal" role="dialog" aria-modal="true" aria-label="Detalle del producto" onclick="if(event.target===this)closeM()"></div>
-
-<a href="https://wa.me/573007252054" aria-label="Escríbenos por WhatsApp" style="position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:27px;background:#25D366;display:flex;align-items:center;justify-content:center;z-index:45;box-shadow:0 6px 18px rgba(0,0,0,.22)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 20l1.3-3.8A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"/></svg></a>
-
-<script>
-var PRODUCTS = [{"id": "n041", "ref": "4352", "name": "Polo Azul Navy Bordada", "type": "Polos", "color": "Azul Navy", "g": "hombre", "imgs": ["images/n041-1.jpg", "images/n041-2.jpg"], "price": 120000}, {"id": "n002", "ref": "2148", "name": "Camiseta Vinotinto en Piqué", "type": "Camisetas", "color": "Vinotinto", "g": "hombre", "imgs": ["images/n002-1.jpg", "images/n002-2.jpg", "images/n002-3.jpg"], "price": 100000}, {"id": "n142", "ref": "7465", "name": "Jean Skinny", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n142-1.jpg", "images/n142-2.jpg"], "price": 130000}, {"id": "n042", "ref": "4355", "name": "Polo Negra Bordada", "type": "Polos", "color": "Negro", "g": "hombre", "imgs": ["images/n042-1.jpg", "images/n042-2.jpg"], "price": 120000}, {"id": "n176", "ref": "3367", "name": "Jean Skinny", "type": "Mujer", "color": "Denim", "g": "mujer", "imgs": ["images/n176-1.jpg", "images/n176-2.jpg"], "price": 130000}, {"id": "n003", "ref": "2207", "name": "Camiseta Celeste en Algodón", "type": "Camisetas", "color": "Celeste", "g": "hombre", "imgs": ["images/n003-1.jpg", "images/n003-2.jpg"], "price": 100000}, {"id": "n043", "ref": "4358", "name": "Polo Blanca Bordada", "type": "Polos", "color": "Blanco", "g": "hombre", "imgs": ["images/n043-1.jpg", "images/n043-2.jpg"], "price": 120000}, {"id": "n143", "ref": "7464", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n143-1.jpg", "images/n143-2.jpg"], "price": 130000}, {"id": "p51", "ref": "7455", "name": "Pantalón Carpintero Café", "type": "Pantalones", "color": "Café", "g": "hombre", "imgs": ["images/p51-1.jpg", "images/p51-2.jpg", "images/p51-3.jpg"], "price": 150000}, {"id": "n044", "ref": "4317", "name": "Polo Negra con Ribete Rojo", "type": "Polos", "color": "Negro", "g": "hombre", "imgs": ["images/n044-1.jpg"], "price": 120000}, {"id": "n004", "ref": "2198", "name": "Camiseta Algodón Azul Navy", "type": "Camisetas", "color": "Azul Navy", "g": "hombre", "imgs": ["images/n004-1.jpg", "images/n004-2.jpg"], "price": 100000}, {"id": "n144", "ref": "7467", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n144-1.jpg", "images/n144-2.jpg"], "price": 130000}, {"id": "n045", "ref": "4378", "name": "Polo Verde Army Estampada", "type": "Polos", "color": "Verde Army", "g": "hombre", "imgs": ["images/n045-1.jpg", "images/n045-2.jpg"], "price": 120000}, {"id": "n177", "ref": "3369", "name": "Jean Skinny", "type": "Mujer", "color": "Denim", "g": "mujer", "imgs": ["images/n177-1.jpg", "images/n177-2.jpg"], "price": 130000}, {"id": "n005", "ref": "2209", "name": "Camiseta Beige Estampada", "type": "Camisetas", "color": "Beige", "g": "hombre", "imgs": ["images/n005-1.jpg", "images/n005-2.jpg"], "price": 100000}, {"id": "n046", "ref": "4379", "name": "Polo Verde Oliva", "type": "Polos", "color": "Verde Oliva", "g": "hombre", "imgs": ["images/n046-1.jpg"], "price": 120000}, {"id": "n145", "ref": "7471", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n145-1.jpg", "images/n145-2.jpg"], "price": 130000}, {"id": "p52", "ref": "7455", "name": "Pantalón Carpintero Negro", "type": "Pantalones", "color": "Negro", "g": "hombre", "imgs": ["images/p52-1.jpg", "images/p52-2.jpg", "images/p52-3.jpg"], "price": 150000}, {"id": "n047", "ref": "4374", "name": "Polo Guayaba Bordada", "type": "Polos", "color": "Guayaba", "g": "hombre", "imgs": ["images/n047-1.jpg", "images/n047-2.jpg"], "price": 120000}, {"id": "n006", "ref": "2211", "name": "Camiseta Blanca Estampada", "type": "Camisetas", "color": "Blanco", "g": "hombre", "imgs": ["images/n006-1.jpg", "images/n006-2.jpg"], "price": 100000}, {"id": "n146", "ref": "7466", "name": "Jean Skinny", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n146-1.jpg", "images/n146-2.jpg"], "price": 130000}, {"id": "n048", "ref": "4382", "name": "Polo Blanca Estampada", "type": "Polos", "color": "Blanco", "g": "hombre", "imgs": ["images/n048-1.jpg", "images/n048-2.jpg"], "price": 120000}, {"id": "n178", "ref": "3368", "name": "Jean Skinny", "type": "Mujer", "color": "Denim", "g": "mujer", "imgs": ["images/n178-1.jpg", "images/n178-2.jpg"], "price": 130000}, {"id": "n007", "ref": "2208", "name": "Camiseta Taupe en Algodón", "type": "Camisetas", "color": "Taupe", "g": "hombre", "imgs": ["images/n007-1.jpg", "images/n007-2.jpg"], "price": 100000}, {"id": "n049", "ref": "4383", "name": "Polo Rosada Bordada", "type": "Polos", "color": "Rosado", "g": "hombre", "imgs": ["images/n049-1.jpg", "images/n049-2.jpg"], "price": 120000}, {"id": "n147", "ref": "7474", "name": "Jean Skinny", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n147-1.jpg", "images/n147-2.jpg"], "price": 130000}, {"id": "p53", "ref": "7437", "name": "Sudadera Azul", "type": "Pantalones", "color": "Azul jaspeado", "g": "hombre", "imgs": ["images/p53-1.jpg", "images/p53-2.jpg", "images/p53-3.jpg"], "price": 99000}, {"id": "n050", "ref": "4384", "name": "Polo Silver Estampada", "type": "Polos", "color": "Silver", "g": "hombre", "imgs": ["images/n050-1.jpg", "images/n050-2.jpg"], "price": 120000}, {"id": "n008", "ref": "2212", "name": "Camiseta Terracota Estampada", "type": "Camisetas", "color": "Terracota", "g": "hombre", "imgs": ["images/n008-1.jpg", "images/n008-2.jpg"], "price": 100000}, {"id": "n148", "ref": "7475", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n148-1.jpg", "images/n148-2.jpg"], "price": 130000}, {"id": "n052", "ref": "4380", "name": "Polo Azul Estampada", "type": "Polos", "color": "Azul", "g": "hombre", "imgs": ["images/n052-1.jpg", "images/n052-2.jpg"], "price": 120000}, {"id": "n179", "ref": "3376", "name": "Jean Recto", "type": "Mujer", "color": "Denim", "g": "mujer", "imgs": ["images/n179-1.jpg", "images/n179-2.jpg"], "price": 130000}, {"id": "n009", "ref": "2215", "name": "Camiseta Camel Texturizada", "type": "Camisetas", "color": "Camel", "g": "hombre", "imgs": ["images/n009-1.jpg", "images/n009-2.jpg"], "price": 100000}, {"id": "n053", "ref": "4386", "name": "Polo Azul Bordada", "type": "Polos", "color": "Azul", "g": "hombre", "imgs": ["images/n053-1.jpg", "images/n053-2.jpg", "images/n053-3.jpg"], "price": 120000}, {"id": "n149", "ref": "7473", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n149-1.jpg", "images/n149-2.jpg"], "price": 130000}, {"id": "n054", "ref": "4389", "name": "Polo Negra Bordada", "type": "Polos", "color": "Negro", "g": "hombre", "imgs": ["images/n054-1.jpg", "images/n054-2.jpg"], "price": 120000}, {"id": "n010", "ref": "2216", "name": "Camiseta Vinotinto Texturizada y Estampada", "type": "Camisetas", "color": "Vinotinto", "g": "hombre", "imgs": ["images/n010-1.jpg", "images/n010-2.jpg"], "price": 100000}, {"id": "n150", "ref": "7477", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n150-1.jpg", "images/n150-2.jpg"], "price": 130000}, {"id": "n055", "ref": "4387", "name": "Polo Vinotinto Estampada", "type": "Polos", "color": "Vinotinto", "g": "hombre", "imgs": ["images/n055-1.jpg", "images/n055-2.jpg"], "price": 120000}, {"id": "n180", "ref": "3377", "name": "Jean Skinny", "type": "Mujer", "color": "Denim", "g": "mujer", "imgs": ["images/n180-1.jpg", "images/n180-2.jpg"], "price": 130000}, {"id": "n011", "ref": "2214", "name": "Camiseta Blanca en Algodón", "type": "Camisetas", "color": "Blanco", "g": "hombre", "imgs": ["images/n011-1.jpg", "images/n011-2.jpg"], "price": 100000}, {"id": "n056", "ref": "4391", "name": "Polo Azul Grisáceo Estampada", "type": "Polos", "color": "Azul Grisáceo", "g": "hombre", "imgs": ["images/n056-1.jpg", "images/n056-2.jpg"], "price": 120000}, {"id": "n151", "ref": "7478", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n151-1.jpg", "images/n151-2.jpg"], "price": 130000}, {"id": "n057", "ref": "4392", "name": "Polo Beige Bordada", "type": "Polos", "color": "Beige", "g": "hombre", "imgs": ["images/n057-1.jpg", "images/n057-2.jpg"], "price": 120000}, {"id": "n012", "ref": "2218", "name": "Camiseta Chocolate Texturizada y Estampada", "type": "Camisetas", "color": "Chocolate", "g": "hombre", "imgs": ["images/n012-1.jpg", "images/n012-2.jpg"], "price": 100000}, {"id": "n152", "ref": "7476", "name": "Jean Skinny", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n152-1.jpg", "images/n152-2.jpg"], "price": 130000}, {"id": "n058", "ref": "4393", "name": "Polo Roja Bordada", "type": "Polos", "color": "Rojo", "g": "hombre", "imgs": ["images/n058-1.jpg", "images/n058-2.jpg"], "price": 120000}, {"id": "n181", "ref": "3375", "name": "Jean Recto", "type": "Mujer", "color": "Denim", "g": "mujer", "imgs": ["images/n181-1.jpg", "images/n181-2.jpg"], "price": 130000}, {"id": "n013", "ref": "2219", "name": "Camiseta Beige Texturizada y Estampada", "type": "Camisetas", "color": "Beige", "g": "hombre", "imgs": ["images/n013-1.jpg", "images/n013-2.jpg"], "price": 100000}, {"id": "n059", "ref": "4390", "name": "Polo Azul Navy", "type": "Polos", "color": "Azul Navy", "g": "hombre", "imgs": ["images/n059-1.jpg"], "price": 120000}, {"id": "n153", "ref": "7480", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n153-1.jpg", "images/n153-2.jpg"], "price": 130000}, {"id": "n061", "ref": "4395", "name": "Polo Café Estampada", "type": "Polos", "color": "Café", "g": "hombre", "imgs": ["images/n061-1.jpg", "images/n061-2.jpg"], "price": 120000}, {"id": "n014", "ref": "2217", "name": "Camiseta Gris Texturizada", "type": "Camisetas", "color": "Gris", "g": "hombre", "imgs": ["images/n014-1.jpg", "images/n014-2.jpg"], "price": 100000}, {"id": "n154", "ref": "7481", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n154-1.jpg", "images/n154-2.jpg"], "price": 130000}, {"id": "n062", "ref": "4396", "name": "Polo Beige", "type": "Polos", "color": "Beige", "g": "hombre", "imgs": ["images/n062-1.jpg"], "price": 120000}, {"id": "n182", "ref": "3379", "name": "Jean Recto", "type": "Mujer", "color": "Denim", "g": "mujer", "imgs": ["images/n182-1.jpg", "images/n182-2.jpg"], "price": 130000}, {"id": "n015", "ref": "2221", "name": "Camiseta Negra Texturizada", "type": "Camisetas", "color": "Negro", "g": "hombre", "imgs": ["images/n015-1.jpg", "images/n015-2.jpg"], "price": 100000}, {"id": "n063", "ref": "4394", "name": "Polo Marfil Estampada", "type": "Polos", "color": "Marfil", "g": "hombre", "imgs": ["images/n063-1.jpg", "images/n063-2.jpg", "images/n063-3.jpg"], "price": 120000}, {"id": "n155", "ref": "7482", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n155-1.jpg", "images/n155-2.jpg"], "price": 130000}, {"id": "n064", "ref": "4398", "name": "Polo Verde Oliva Estampada", "type": "Polos", "color": "Verde Oliva", "g": "hombre", "imgs": ["images/n064-1.jpg", "images/n064-2.jpg"], "price": 120000}, {"id": "n016", "ref": "2222", "name": "Camiseta Verde Oliva Texturizada y Estampada", "type": "Camisetas", "color": "Verde Oliva", "g": "hombre", "imgs": ["images/n016-1.jpg", "images/n016-2.jpg"], "price": 100000}, {"id": "n156", "ref": "7479", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n156-1.jpg", "images/n156-2.jpg"], "price": 130000}, {"id": "n065", "ref": "4399", "name": "Polo Café Bordada", "type": "Polos", "color": "Café", "g": "hombre", "imgs": ["images/n065-1.jpg", "images/n065-2.jpg"], "price": 120000}, {"id": "n183", "ref": "3378", "name": "Jean Skinny", "type": "Mujer", "color": "Denim", "g": "mujer", "imgs": ["images/n183-1.jpg", "images/n183-2.jpg"], "price": 130000}, {"id": "n017", "ref": "2220", "name": "Camiseta Azul Navy Texturizada y Estampada", "type": "Camisetas", "color": "Azul Navy", "g": "hombre", "imgs": ["images/n017-1.jpg", "images/n017-2.jpg"], "price": 100000}, {"id": "n066", "ref": "4400", "name": "Polo Vino Bordada", "type": "Polos", "color": "Vino", "g": "hombre", "imgs": ["images/n066-1.jpg", "images/n066-2.jpg"], "price": 120000}, {"id": "n157", "ref": "7485", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n157-1.jpg", "images/n157-2.jpg"], "price": 130000}, {"id": "n067", "ref": "4397", "name": "Polo Menta Estampada", "type": "Polos", "color": "Menta", "g": "hombre", "imgs": ["images/n067-1.jpg", "images/n067-2.jpg"], "price": 120000}, {"id": "n018", "ref": "2224", "name": "Camiseta Verde Estampada", "type": "Camisetas", "color": "Verde", "g": "hombre", "imgs": ["images/n018-1.jpg", "images/n018-2.jpg"], "price": 100000}, {"id": "n158", "ref": "7486", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n158-1.jpg", "images/n158-2.jpg"], "price": 130000}, {"id": "n069", "ref": "4402", "name": "Polo Vinotinto Estampada", "type": "Polos", "color": "Vinotinto", "g": "hombre", "imgs": ["images/n069-1.jpg", "images/n069-2.jpg", "images/n069-3.jpg"], "price": 120000}, {"id": "n184", "ref": "3380", "name": "Jean Recto", "type": "Mujer", "color": "Denim", "g": "mujer", "imgs": ["images/n184-1.jpg", "images/n184-2.jpg"], "price": 130000}, {"id": "n019", "ref": "2225", "name": "Camiseta Negra en Algodón", "type": "Camisetas", "color": "Negro", "g": "hombre", "imgs": ["images/n019-1.jpg", "images/n019-2.jpg"], "price": 100000}, {"id": "n070", "ref": "4403", "name": "Polo Gris Estampada", "type": "Polos", "color": "Gris", "g": "hombre", "imgs": ["images/n070-1.jpg", "images/n070-2.jpg"], "price": 120000}, {"id": "n159", "ref": "7487", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n159-1.jpg", "images/n159-2.jpg"], "price": 130000}, {"id": "n071", "ref": "4401", "name": "Polo Verde Bordada", "type": "Polos", "color": "Verde", "g": "hombre", "imgs": ["images/n071-1.jpg", "images/n071-2.jpg"], "price": 120000}, {"id": "n020", "ref": "2223", "name": "Camiseta Gris Texturizada", "type": "Camisetas", "color": "Gris", "g": "hombre", "imgs": ["images/n020-1.jpg", "images/n020-2.jpg"], "price": 100000}, {"id": "n160", "ref": "7483", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n160-1.jpg", "images/n160-2.jpg"], "price": 130000}, {"id": "n072", "ref": "4410", "name": "Polo Vino Bordada", "type": "Polos", "color": "Vino", "g": "hombre", "imgs": ["images/n072-1.jpg", "images/n072-2.jpg"], "price": 120000}, {"id": "p57", "ref": "3357", "name": "Short Jean tipo Baggy", "type": "Mujer", "color": "Gris jaspeado", "g": "mujer", "imgs": ["images/p57-1.jpg", "images/p57-2.jpg", "images/p57-3.jpg", "images/p57-4.jpg", "images/p57-5.jpg"], "price": null}, {"id": "n021", "ref": "2227", "name": "Camiseta Algodón Azul Navy", "type": "Camisetas", "color": "Azul Navy", "g": "hombre", "imgs": ["images/n021-1.jpg", "images/n021-2.jpg"], "price": 100000}, {"id": "n073", "ref": "4411", "name": "Polo Gris Bordada", "type": "Polos", "color": "Gris", "g": "hombre", "imgs": ["images/n073-1.jpg", "images/n073-2.jpg"], "price": 120000}, {"id": "n161", "ref": "7489", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n161-1.jpg", "images/n161-2.jpg"], "price": 130000}, {"id": "n074", "ref": "4404", "name": "Polo Uva Estampada", "type": "Polos", "color": "Uva", "g": "hombre", "imgs": ["images/n074-1.jpg", "images/n074-2.jpg"], "price": 120000}, {"id": "n022", "ref": "2228", "name": "Camiseta Negra Bordada", "type": "Camisetas", "color": "Negro", "g": "hombre", "imgs": ["images/n022-1.jpg", "images/n022-2.jpg"], "price": 100000}, {"id": "n162", "ref": "7493", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n162-1.jpg", "images/n162-2.jpg"], "price": 130000}, {"id": "n075", "ref": "4414", "name": "Polo Café Bordada", "type": "Polos", "color": "Café", "g": "hombre", "imgs": ["images/n075-1.jpg", "images/n075-2.jpg"], "price": 120000}, {"id": "n023", "ref": "2226", "name": "Camiseta Marfil Estampada", "type": "Camisetas", "color": "Marfil", "g": "hombre", "imgs": ["images/n023-1.jpg", "images/n023-2.jpg"], "price": 100000}, {"id": "n076", "ref": "4415", "name": "Polo Azul Claro Estampada", "type": "Polos", "color": "Azul Claro", "g": "hombre", "imgs": ["images/n076-1.jpg", "images/n076-2.jpg"], "price": 120000}, {"id": "n163", "ref": "7488", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n163-1.jpg", "images/n163-2.jpg"], "price": 130000}, {"id": "n077", "ref": "4413", "name": "Polo Taupe Bordada", "type": "Polos", "color": "Taupe", "g": "hombre", "imgs": ["images/n077-1.jpg", "images/n077-2.jpg"], "price": 120000}, {"id": "n024", "ref": "2230", "name": "Camiseta Negra Estampada", "type": "Camisetas", "color": "Negro", "g": "hombre", "imgs": ["images/n024-1.jpg", "images/n024-2.jpg"], "price": 100000}, {"id": "n164", "ref": "7495", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n164-1.jpg", "images/n164-2.jpg"], "price": 130000}, {"id": "n078", "ref": "4417", "name": "Polo Verde Oliva Estampada", "type": "Polos", "color": "Verde Oliva", "g": "hombre", "imgs": ["images/n078-1.jpg", "images/n078-2.jpg"], "price": 120000}, {"id": "n025", "ref": "2231", "name": "Camiseta Gris Estampada", "type": "Camisetas", "color": "Gris", "g": "hombre", "imgs": ["images/n025-1.jpg", "images/n025-2.jpg"], "price": 100000}, {"id": "n079", "ref": "4418", "name": "Polo Uva Estampada", "type": "Polos", "color": "Uva", "g": "hombre", "imgs": ["images/n079-1.jpg", "images/n079-2.jpg"], "price": 120000}, {"id": "n165", "ref": "7496", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n165-1.jpg", "images/n165-2.jpg"], "price": 130000}, {"id": "n080", "ref": "4416", "name": "Polo Chocolate Estampada", "type": "Polos", "color": "Chocolate", "g": "hombre", "imgs": ["images/n080-1.jpg", "images/n080-2.jpg"], "price": 120000}, {"id": "n026", "ref": "2232", "name": "Camiseta Negra Estampada", "type": "Camisetas", "color": "Negro", "g": "hombre", "imgs": ["images/n026-1.jpg", "images/n026-2.jpg"], "price": 100000}, {"id": "n166", "ref": "7497", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n166-1.jpg"], "price": 130000}, {"id": "n081", "ref": "4420", "name": "Polo Marfil Bordada", "type": "Polos", "color": "Marfil", "g": "hombre", "imgs": ["images/n081-1.jpg", "images/n081-2.jpg"], "price": 120000}, {"id": "n027", "ref": "2229", "name": "Camiseta Negra Bordada", "type": "Camisetas", "color": "Negro", "g": "hombre", "imgs": ["images/n027-1.jpg", "images/n027-2.jpg"], "price": 100000}, {"id": "n082", "ref": "4422", "name": "Polo Marfil Bordada", "type": "Polos", "color": "Marfil", "g": "hombre", "imgs": ["images/n082-1.jpg", "images/n082-2.jpg"], "price": 120000}, {"id": "n167", "ref": "7494", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n167-1.jpg", "images/n167-2.jpg"], "price": 130000}, {"id": "n083", "ref": "4423", "name": "Polo Verde Oliva Estampada", "type": "Polos", "color": "Verde Oliva", "g": "hombre", "imgs": ["images/n083-1.jpg", "images/n083-2.jpg"], "price": 120000}, {"id": "n028", "ref": "2234", "name": "Camiseta Hortensia Estampada", "type": "Camisetas", "color": "Hortensia", "g": "hombre", "imgs": ["images/n028-1.jpg", "images/n028-2.jpg"], "price": 100000}, {"id": "n168", "ref": "7499", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n168-1.jpg", "images/n168-2.jpg"], "price": 130000}, {"id": "n084", "ref": "4424", "name": "Polo Marfil Estampada", "type": "Polos", "color": "Marfil", "g": "hombre", "imgs": ["images/n084-1.jpg", "images/n084-2.jpg"], "price": 120000}, {"id": "n029", "ref": "2235", "name": "Camiseta Blanca Estampada", "type": "Camisetas", "color": "Blanco", "g": "hombre", "imgs": ["images/n029-1.jpg", "images/n029-2.jpg"], "price": 100000}, {"id": "n085", "ref": "4419", "name": "Polo Crudo", "type": "Polos", "color": "Crudo", "g": "hombre", "imgs": ["images/n085-1.jpg"], "price": 120000}, {"id": "n169", "ref": "7500", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n169-1.jpg", "images/n169-2.jpg"], "price": 130000}, {"id": "n087", "ref": "4426", "name": "Polo Marfil Estampada", "type": "Polos", "color": "Marfil", "g": "hombre", "imgs": ["images/n087-1.jpg", "images/n087-2.jpg"], "price": 120000}, {"id": "n030", "ref": "2236", "name": "Camiseta Gris Estampada", "type": "Camisetas", "color": "Gris", "g": "hombre", "imgs": ["images/n030-1.jpg", "images/n030-2.jpg"], "price": 100000}, {"id": "n170", "ref": "7501", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n170-1.jpg", "images/n170-2.jpg"], "price": 130000}, {"id": "n088", "ref": "4425", "name": "Polo Blanca", "type": "Polos", "color": "Blanco", "g": "hombre", "imgs": ["images/n088-1.jpg"], "price": 120000}, {"id": "n031", "ref": "2233", "name": "Camiseta Gris Estampada", "type": "Camisetas", "color": "Gris", "g": "hombre", "imgs": ["images/n031-1.jpg", "images/n031-2.jpg"], "price": 100000}, {"id": "n089", "ref": "4428", "name": "Polo Gris Estampada", "type": "Polos", "color": "Gris", "g": "hombre", "imgs": ["images/n089-1.jpg", "images/n089-2.jpg"], "price": 120000}, {"id": "n171", "ref": "7498", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n171-1.jpg", "images/n171-2.jpg"], "price": 130000}, {"id": "n090", "ref": "4429", "name": "Polo Rosa Baby Bordada", "type": "Polos", "color": "Rosa Baby", "g": "hombre", "imgs": ["images/n090-1.jpg", "images/n090-2.jpg"], "price": 120000}, {"id": "n032", "ref": "2238", "name": "Camiseta Marfil Estampada", "type": "Camisetas", "color": "Marfil", "g": "hombre", "imgs": ["images/n032-1.jpg", "images/n032-2.jpg"], "price": 100000}, {"id": "n172", "ref": "7505", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n172-1.jpg", "images/n172-2.jpg"], "price": 130000}, {"id": "n091", "ref": "4430", "name": "Polo Lila Estampada", "type": "Polos", "color": "Lila", "g": "hombre", "imgs": ["images/n091-1.jpg", "images/n091-2.jpg"], "price": 120000}, {"id": "n033", "ref": "2239", "name": "Camiseta Negra Estampada", "type": "Camisetas", "color": "Negro", "g": "hombre", "imgs": ["images/n033-1.jpg", "images/n033-2.jpg"], "price": 100000}, {"id": "n092", "ref": "4427", "name": "Polo Roja Estampada", "type": "Polos", "color": "Rojo", "g": "hombre", "imgs": ["images/n092-1.jpg", "images/n092-2.jpg"], "price": 120000}, {"id": "n173", "ref": "7507", "name": "Pantalón Barrel en Jean", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n173-1.jpg", "images/n173-2.jpg"], "price": 130000}, {"id": "n093", "ref": "4434", "name": "Polo Oliva Estampada", "type": "Polos", "color": "Oliva", "g": "hombre", "imgs": ["images/n093-1.jpg", "images/n093-2.jpg"], "price": 120000}, {"id": "n034", "ref": "2237", "name": "Camiseta Celeste Estampada", "type": "Camisetas", "color": "Celeste", "g": "hombre", "imgs": ["images/n034-1.jpg"], "price": 100000}, {"id": "n174", "ref": "7506", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n174-1.jpg", "images/n174-2.jpg"], "price": 130000}, {"id": "n094", "ref": "4435", "name": "Polo Rosa Estampada", "type": "Polos", "color": "Rosa", "g": "hombre", "imgs": ["images/n094-1.jpg", "images/n094-2.jpg"], "price": 120000}, {"id": "n035", "ref": "2242", "name": "Camiseta Negra Estampada", "type": "Camisetas", "color": "Negro", "g": "hombre", "imgs": ["images/n035-1.jpg", "images/n035-2.jpg"], "price": 100000}, {"id": "n095", "ref": "4437", "name": "Polo Azul Estampada", "type": "Polos", "color": "Azul", "g": "hombre", "imgs": ["images/n095-1.jpg", "images/n095-2.jpg"], "price": 120000}, {"id": "n175", "ref": "7503", "name": "Jean Recto", "type": "Jeans", "color": "Denim", "g": "hombre", "imgs": ["images/n175-1.jpg", "images/n175-2.jpg"], "price": 130000}, {"id": "n096", "ref": "4433", "name": "Polo Café Estampada", "type": "Polos", "color": "Café", "g": "hombre", "imgs": ["images/n096-1.jpg", "images/n096-2.jpg"], "price": 120000}, {"id": "n036", "ref": "2243", "name": "Camiseta Negra Estampada", "type": "Camisetas", "color": "Negro", "g": "hombre", "imgs": ["images/n036-1.jpg", "images/n036-2.jpg"], "price": 100000}, {"id": "p36", "ref": "7470", "name": "Carpintero en Jean", "type": "Jeans", "color": "Azul medio", "g": "hombre", "imgs": ["images/p36-1.jpg", "images/p36-2.jpg", "images/p36-3.jpg", "images/p36-4.jpg"], "price": 150000}, {"id": "n097", "ref": "4439", "name": "Polo Naranja Estampada", "type": "Polos", "color": "Naranja", "g": "hombre", "imgs": ["images/n097-1.jpg", "images/n097-2.jpg"], "price": 120000}, {"id": "n037", "ref": "2241", "name": "Camiseta Camel Estampada", "type": "Camisetas", "color": "Camel", "g": "hombre", "imgs": ["images/n037-1.jpg", "images/n037-2.jpg"], "price": 100000}, {"id": "n098", "ref": "4440", "name": "Polo Terracota Bordada", "type": "Polos", "color": "Terracota", "g": "hombre", "imgs": ["images/n098-1.jpg", "images/n098-2.jpg"], "price": 120000}, {"id": "p44", "ref": "7458", "name": "Jean Azul Recto", "type": "Jeans", "color": "Azul noche", "g": "hombre", "imgs": ["images/p44-1.jpg", "images/p44-2.jpg", "images/p44-3.jpg"], "price": 130000}, {"id": "n099", "ref": "4441", "name": "Polo Gris Ratón Bordada", "type": "Polos", "color": "Gris Ratón", "g": "hombre", "imgs": ["images/n099-1.jpg", "images/n099-2.jpg"], "price": 120000}, {"id": "n038", "ref": "2247", "name": "Camiseta Verde Army Bordada", "type": "Camisetas", "color": "Verde Army", "g": "hombre", "imgs": ["images/n038-1.jpg", "images/n038-2.jpg"], "price": 100000}, {"id": "p45", "ref": "7463", "name": "Jean Skinny", "type": "Jeans", "color": "Azul", "g": "hombre", "imgs": ["images/n147-1.jpg", "images/p45-2.jpg", "images/p45-3.jpg"], "price": 130000}, {"id": "n100", "ref": "4438", "name": "Polo Guayaba Estampada", "type": "Polos", "color": "Guayaba", "g": "hombre", "imgs": ["images/n100-1.jpg", "images/n100-2.jpg"], "price": 120000}, {"id": "n039", "ref": "2444", "name": "Camiseta Blanca Estampada", "type": "Camisetas", "color": "Blanco", "g": "hombre", "imgs": ["images/n039-1.jpg", "images/n039-2.jpg"], "price": 100000}, {"id": "n101", "ref": "4443", "name": "Polo Vino Estampada", "type": "Polos", "color": "Vino", "g": "hombre", "imgs": ["images/n101-1.jpg", "images/n101-2.jpg"], "price": 120000}, {"id": "p47", "ref": "7472", "name": "Jean Recto", "type": "Jeans", "color": "Azul oscuro", "g": "hombre", "imgs": ["images/p47-1.jpg", "images/p47-2.jpg", "images/p47-3.jpg"], "price": 130000}, {"id": "n102", "ref": "4444", "name": "Polo Terracota Bordada", "type": "Polos", "color": "Terracota", "g": "hombre", "imgs": ["images/n102-1.jpg", "images/n102-2.jpg"], "price": 120000}, {"id": "n040", "ref": "2246", "name": "Camiseta Negra Estampada", "type": "Camisetas", "color": "Negro", "g": "hombre", "imgs": ["images/n040-1.jpg", "images/n040-2.jpg"], "price": 100000}, {"id": "n103", "ref": "4445", "name": "Polo Ocre Estampada", "type": "Polos", "color": "Ocre", "g": "hombre", "imgs": ["images/n103-1.jpg", "images/n103-2.jpg"], "price": 120000}, {"id": "n086", "ref": "2240", "name": "Camiseta Beige Estampada", "type": "Camisetas", "color": "Beige", "g": "hombre", "imgs": ["images/n086-1.jpg", "images/n086-2.jpg"], "price": 100000}, {"id": "n104", "ref": "4442", "name": "Polo Gris Ratón Estampada", "type": "Polos", "color": "Gris Ratón", "g": "hombre", "imgs": ["images/n104-1.jpg", "images/n104-2.jpg"], "price": 120000}, {"id": "n105", "ref": "4447", "name": "Polo Azul Bordada", "type": "Polos", "color": "Azul", "g": "hombre", "imgs": ["images/n105-1.jpg", "images/n105-2.jpg"], "price": 120000}, {"id": "p09", "ref": "2249", "name": "Camiseta Rosa Estampada", "type": "Camisetas", "color": "Rosa", "g": "hombre", "imgs": ["images/p09-1.jpg", "images/p09-2.jpg"], "price": 100000}, {"id": "n106", "ref": "4448", "name": "Polo Naranja Bordada", "type": "Polos", "color": "Naranja", "g": "hombre", "imgs": ["images/n106-1.jpg", "images/n106-2.jpg"], "price": 120000}, {"id": "p13", "ref": "2202", "name": "Camiseta Vino Texturizada", "type": "Camisetas", "color": "Vino", "g": "hombre", "imgs": ["images/p13-1.jpg", "images/p13-2.jpg", "images/p13-3.jpg"], "price": 100000}, {"id": "n107", "ref": "4449", "name": "Polo Mostaza Estampada", "type": "Polos", "color": "Mostaza", "g": "hombre", "imgs": ["images/n107-1.jpg", "images/n107-2.jpg"], "price": 120000}, {"id": "n108", "ref": "4446", "name": "Polo Café Bordada", "type": "Polos", "color": "Café", "g": "hombre", "imgs": ["images/n108-1.jpg", "images/n108-2.jpg"], "price": 120000}, {"id": "n109", "ref": "4451", "name": "Polo Guayaba Bordada", "type": "Polos", "color": "Guayaba", "g": "hombre", "imgs": ["images/n109-1.jpg", "images/n109-2.jpg"], "price": 120000}, {"id": "n110", "ref": "4452", "name": "Polo Verde Bordada", "type": "Polos", "color": "Verde", "g": "hombre", "imgs": ["images/n110-1.jpg", "images/n110-2.jpg"], "price": 120000}, {"id": "n111", "ref": "4454", "name": "Polo Arena Estampada", "type": "Polos", "color": "Arena", "g": "hombre", "imgs": ["images/n111-1.jpg", "images/n111-2.jpg"], "price": 120000}, {"id": "n112", "ref": "4456", "name": "Polo Negra Estampada", "type": "Polos", "color": "Negro", "g": "hombre", "imgs": ["images/n112-1.jpg", "images/n112-2.jpg"], "price": 120000}, {"id": "n113", "ref": "4450", "name": "Polo Gris Ratón Estampada", "type": "Polos", "color": "Gris Ratón", "g": "hombre", "imgs": ["images/n113-1.jpg", "images/n113-2.jpg"], "price": 120000}, {"id": "n114", "ref": "4458", "name": "Polo Azul Navy Bordada", "type": "Polos", "color": "Azul Navy", "g": "hombre", "imgs": ["images/n114-1.jpg", "images/n114-2.jpg"], "price": 120000}, {"id": "n115", "ref": "4421", "name": "Polo Marfil Bordada", "type": "Polos", "color": "Marfil", "g": "hombre", "imgs": ["images/n115-1.jpg", "images/n115-2.jpg"], "price": 120000}, {"id": "n116", "ref": "4459", "name": "Polo Negra Bordada", "type": "Polos", "color": "Negro", "g": "hombre", "imgs": ["images/n116-1.jpg", "images/n116-2.jpg"], "price": 120000}, {"id": "n117", "ref": "4457", "name": "Polo Roja Bordada", "type": "Polos", "color": "Rojo", "g": "hombre", "imgs": ["images/n117-1.jpg", "images/n117-2.jpg"], "price": 120000}, {"id": "n118", "ref": "4461", "name": "Polo Azul Estampada", "type": "Polos", "color": "Azul", "g": "hombre", "imgs": ["images/n118-1.jpg", "images/n118-2.jpg"], "price": 120000}, {"id": "n119", "ref": "4462", "name": "Polo Vinotinto Estampada", "type": "Polos", "color": "Vinotinto", "g": "hombre", "imgs": ["images/n119-1.jpg", "images/n119-2.jpg"], "price": 120000}, {"id": "n120", "ref": "4460", "name": "Polo Vino Estampada", "type": "Polos", "color": "Vino", "g": "hombre", "imgs": ["images/n120-1.jpg", "images/n120-2.jpg"], "price": 120000}, {"id": "n121", "ref": "4464", "name": "Polo Marfil Estampada", "type": "Polos", "color": "Marfil", "g": "hombre", "imgs": ["images/n121-1.jpg", "images/n121-2.jpg"], "price": 120000}, {"id": "n122", "ref": "4465", "name": "Polo Silver Estampada", "type": "Polos", "color": "Silver", "g": "hombre", "imgs": ["images/n122-1.jpg", "images/n122-2.jpg"], "price": 120000}, {"id": "n123", "ref": "4466", "name": "Polo Rosa Bordada", "type": "Polos", "color": "Rosa", "g": "hombre", "imgs": ["images/n123-1.jpg", "images/n123-2.jpg"], "price": 120000}, {"id": "n124", "ref": "4463", "name": "Polo Crudo Estampada", "type": "Polos", "color": "Crudo", "g": "hombre", "imgs": ["images/n124-1.jpg", "images/n124-2.jpg"], "price": 120000}, {"id": "n125", "ref": "4473", "name": "Polo Beige Bordada", "type": "Polos", "color": "Beige", "g": "hombre", "imgs": ["images/n125-1.jpg", "images/n125-2.jpg"], "price": 120000}, {"id": "n126", "ref": "4453", "name": "Polo Verde Estampada", "type": "Polos", "color": "Verde", "g": "hombre", "imgs": ["images/n126-1.jpg", "images/n126-2.jpg"], "price": 120000}, {"id": "n127", "ref": "4475", "name": "Polo Azul Bordada", "type": "Polos", "color": "Azul", "g": "hombre", "imgs": ["images/n127-1.jpg", "images/n127-2.jpg"], "price": 120000}, {"id": "n128", "ref": "4470", "name": "Polo Negra Estampada", "type": "Polos", "color": "Negro", "g": "hombre", "imgs": ["images/n128-1.jpg", "images/n128-2.jpg"], "price": 120000}, {"id": "n129", "ref": "4478", "name": "Polo Verde Pino Estampada", "type": "Polos", "color": "Verde Pino", "g": "hombre", "imgs": ["images/n129-1.jpg", "images/n129-2.jpg"], "price": 120000}, {"id": "n130", "ref": "4479", "name": "Polo Azul Navy Bordada", "type": "Polos", "color": "Azul Navy", "g": "hombre", "imgs": ["images/n130-1.jpg", "images/n130-2.jpg"], "price": 120000}, {"id": "n131", "ref": "4455", "name": "Polo Verde Estampada", "type": "Polos", "color": "Verde", "g": "hombre", "imgs": ["images/n131-1.jpg", "images/n131-2.jpg"], "price": 120000}, {"id": "n132", "ref": "4476", "name": "Polo Azul Navy Bordada", "type": "Polos", "color": "Azul Navy", "g": "hombre", "imgs": ["images/n132-1.jpg", "images/n132-2.jpg"], "price": 120000}, {"id": "n133", "ref": "4485", "name": "Polo Verde Pino Bordada", "type": "Polos", "color": "Verde Pino", "g": "hombre", "imgs": ["images/n133-1.jpg", "images/n133-2.jpg"], "price": 120000}, {"id": "n134", "ref": "4491", "name": "Polo Azul Estampada", "type": "Polos", "color": "Azul", "g": "hombre", "imgs": ["images/n134-1.jpg", "images/n134-2.jpg"], "price": 120000}, {"id": "n135", "ref": "4483", "name": "Polo Verde Pino Estampada", "type": "Polos", "color": "Verde Pino", "g": "hombre", "imgs": ["images/n135-1.jpg", "images/n135-2.jpg"], "price": 120000}, {"id": "n136", "ref": "5010", "name": "Polo Panal Azul Navy", "type": "Polos", "color": "Azul Navy", "g": "hombre", "imgs": ["images/n136-1.jpg", "images/n136-2.jpg"], "price": 120000}, {"id": "n137", "ref": "5010", "name": "Polo Panal Café", "type": "Polos", "color": "Café", "g": "hombre", "imgs": ["images/n137-1.jpg", "images/n137-2.jpg"], "price": 120000}, {"id": "n138", "ref": "5010", "name": "Polo Panal Negra", "type": "Polos", "color": "Negro", "g": "hombre", "imgs": ["images/n138-1.jpg", "images/n138-2.jpg"], "price": 120000}, {"id": "n139", "ref": "5010", "name": "Polo Panal Vinotinto", "type": "Polos", "color": "Vinotinto", "g": "hombre", "imgs": ["images/n139-1.jpg", "images/n139-2.jpg"], "price": 120000}, {"id": "n140", "ref": "4496", "name": "Polo Negra Bordada", "type": "Polos", "color": "Negro", "g": "hombre", "imgs": ["images/n140-1.jpg", "images/n140-2.jpg"], "price": 120000}, {"id": "n141", "ref": "4474", "name": "Polo Blanca Bordada", "type": "Polos", "color": "Blanco", "g": "hombre", "imgs": ["images/n141-1.jpg", "images/n141-2.jpg"], "price": 120000}, {"id": "p31", "ref": "4299", "name": "Polo Petróleo Estampada", "type": "Polos", "color": "Petróleo", "g": "hombre", "imgs": ["images/p31-1.jpg", "images/p31-2.jpg", "images/p31-3.jpg"], "price": 120000}, {"id": "kp01", "ref": "4822", "name": "Polo Niño Naranja Estampada", "type": "Niños", "color": "Naranja", "g": "nino", "imgs": ["images/kp01-1.jpg", "images/kp01-2.jpg"], "price": 70000}, {"id": "k01", "ref": "7805", "name": "Jean Niño Claro", "type": "Niños", "color": "Denim", "g": "nino", "imgs": ["images/k01-1.jpg", "images/k01-2.jpg"], "price": 90000}, {"id": "k08", "ref": "9001", "name": "Camiseta Niño Blanca Estampada", "type": "Niños", "color": "Blanco", "g": "nino", "imgs": ["images/k08-1.jpg", "images/k08-2.jpg"], "price": 50000}, {"id": "kp02", "ref": "4823", "name": "Polo Niño Blanca Bordada", "type": "Niños", "color": "Blanco", "g": "nino", "imgs": ["images/kp02-1.jpg", "images/kp02-2.jpg"], "price": 70000}, {"id": "k17", "ref": "9010", "name": "Bermuda Jean Niño Oscura", "type": "Niños", "color": "Denim", "g": "nino", "imgs": ["images/k17-1.jpg", "images/k17-2.jpg"], "price": 70000}, {"id": "k09", "ref": "9002", "name": "Camiseta Niño Naranja Bordada", "type": "Niños", "color": "Naranja", "g": "nino", "imgs": ["images/k09-1.jpg", "images/k09-2.jpg"], "price": 50000}, {"id": "kp03", "ref": "4826", "name": "Polo Niño Gris Estampada", "type": "Niños", "color": "Gris", "g": "nino", "imgs": ["images/kp03-1.jpg", "images/kp03-2.jpg"], "price": 70000}, {"id": "k02", "ref": "7806", "name": "Jean Niño Oscuro", "type": "Niños", "color": "Denim", "g": "nino", "imgs": ["images/k02-1.jpg", "images/k02-2.jpg"], "price": 90000}, {"id": "k10", "ref": "9004", "name": "Camiseta Niño Mostaza Estampada", "type": "Niños", "color": "Mostaza", "g": "nino", "imgs": ["images/k10-1.jpg", "images/k10-2.jpg"], "price": 50000}, {"id": "kp04", "ref": "4827", "name": "Polo Niño Marfil Estampada", "type": "Niños", "color": "Marfil", "g": "nino", "imgs": ["images/kp04-1.jpg", "images/kp04-2.jpg"], "price": 70000}, {"id": "k18", "ref": "9011", "name": "Bermuda Jean Niño Clara", "type": "Niños", "color": "Denim", "g": "nino", "imgs": ["images/k18-1.jpg", "images/k18-2.jpg"], "price": 70000}, {"id": "k11", "ref": "9005", "name": "Camiseta Niño Negra Estampada", "type": "Niños", "color": "Negro", "g": "nino", "imgs": ["images/k11-1.jpg", "images/k11-2.jpg"], "price": 50000}, {"id": "kp05", "ref": "4828", "name": "Polo Niño Marfil Estampada", "type": "Niños", "color": "Marfil", "g": "nino", "imgs": ["images/kp05-1.jpg", "images/kp05-2.jpg"], "price": 70000}, {"id": "k03", "ref": "7810", "name": "Jean Niño Medio", "type": "Niños", "color": "Denim", "g": "nino", "imgs": ["images/k03-1.jpg", "images/k03-2.jpg", "images/k03-3.jpg"], "price": 90000}, {"id": "k12", "ref": "9102", "name": "Camiseta Panita Azul Navy Estampada", "type": "Niños", "color": "Azul Navy", "g": "nino", "imgs": ["images/k12-1.jpg", "images/k12-2.jpg"], "price": 50000}, {"id": "kp06", "ref": "4829", "name": "Polo Niño Rosa Bordada", "type": "Niños", "color": "Rosa", "g": "nino", "imgs": ["images/kp06-1.jpg", "images/kp06-2.jpg"], "price": 70000}, {"id": "k19", "ref": "9017", "name": "Bermuda Jean Niño Azul Oscuro", "type": "Niños", "color": "Denim", "g": "nino", "imgs": ["images/k19-1.jpg", "images/k19-2.jpg"], "price": 70000}, {"id": "k13", "ref": "9102", "name": "Camiseta Panita Roja Estampada", "type": "Niños", "color": "Rojo", "g": "nino", "imgs": ["images/k13-1.jpg", "images/k13-2.jpg"], "price": 50000}, {"id": "kp07", "ref": "4830", "name": "Polo Niño Lila Estampada", "type": "Niños", "color": "Lila", "g": "nino", "imgs": ["images/kp07-1.jpg", "images/kp07-2.jpg"], "price": 70000}, {"id": "k04", "ref": "7813", "name": "Jean Niño Oscuro Desgastado", "type": "Niños", "color": "Denim", "g": "nino", "imgs": ["images/k04-1.jpg", "images/k04-2.jpg"], "price": 90000}, {"id": "k14", "ref": "9103", "name": "Camiseta Panita Limited Edition Negra", "type": "Niños", "color": "Negro", "g": "nino", "imgs": ["images/k14-1.jpg", "images/k14-2.jpg"], "price": 50000}, {"id": "kp08", "ref": "4837", "name": "Polo Niño Azul Estampada", "type": "Niños", "color": "Azul Claro", "g": "nino", "imgs": ["images/kp08-1.jpg", "images/kp08-2.jpg"], "price": 70000}, {"id": "k15", "ref": "9103", "name": "Camiseta Panita Limited Edition Roja", "type": "Niños", "color": "Rojo", "g": "nino", "imgs": ["images/k15-1.jpg", "images/k15-2.jpg"], "price": 50000}, {"id": "kp09", "ref": "4838", "name": "Polo Niño Guayaba Estampada", "type": "Niños", "color": "Guayaba", "g": "nino", "imgs": ["images/kp09-1.jpg", "images/kp09-2.jpg"], "price": 70000}, {"id": "k05", "ref": "7814", "name": "Jean Niño Azul Oscuro", "type": "Niños", "color": "Denim", "g": "nino", "imgs": ["images/k05-1.jpg", "images/k05-2.jpg"], "price": 90000}, {"id": "k16", "ref": "9300", "name": "Camiseta Niño Verde Piqué Estampada", "type": "Niños", "color": "Verde Oliva", "g": "nino", "imgs": ["images/k16-1.jpg", "images/k16-2.jpg"], "price": 50000}, {"id": "kp10", "ref": "4841", "name": "Polo Niño Azul Navy Estampada", "type": "Niños", "color": "Azul Navy", "g": "nino", "imgs": ["images/kp10-1.jpg", "images/kp10-2.jpg"], "price": 70000}, {"id": "k06", "ref": "7817", "name": "Jean Panita", "type": "Niños", "color": "Denim", "g": "nino", "imgs": ["images/k06-1.jpg", "images/k06-2.jpg"], "price": 90000}, {"id": "k07", "ref": "7820", "name": "Jean Panita Carpintero", "type": "Niños", "color": "Denim", "g": "nino", "imgs": ["images/k07-1.jpg", "images/k07-2.jpg"], "price": 90000}];
-var NEWIN = ["n105","n169","n026","n180","n112","n144","n010","n182","n129","n147","n017","n178","n121","n059"];
-var CATS=['Todo','Polos','Camisetas','Jeans','Pantalones','Mujer','Niños'];
-var TITLE={Todo:'Toda la colección',Polos:'Polos',Camisetas:'Camisetas',Jeans:'Jeans',Pantalones:'Pantalones',Mujer:'MB · Mujer','Niños':'Niños · Panita'};
-var TYPE={Camisetas:'Camiseta',Polos:'Polo',Jeans:'Jean',Pantalones:'Pantalón',Mujer:'Mujer','Niños':'Niños'};
-var HEX={'Azul Navy':'#1c2541','Azul Claro':'#a9cbe8','Azul Grisáceo':'#7d97a8','Azul':'#2f5fb3','Celeste':'#bcd8ee','Verde Oliva':'#5b6438','Verde Army':'#4b5536','Verde Pino':'#1f4a3a','Verde':'#3c8a5a','Oliva':'#6b7041','Menta':'#cfe8dc','Gris Ratón':'#55565a','Gris':'#9a9a9a','Silver':'#c4c6c8','Negro':'#111','Blanco':'#fff','Marfil':'#f3eee2','Crudo':'#ece4d3','Beige':'#d9c9ad','Arena':'#d8c8a8','Camel':'#c19a6b','Taupe':'#8b7d6b','Café':'#6b4a33','Chocolate':'#4a3022','Ocre':'#b8862f','Mostaza':'#cfa93a','Terracota':'#b55a3c','Naranja':'#f06a28','Rojo':'#c4262e','Vinotinto':'#6d1a24','Vino':'#7b2a3a','Uva':'#5a2a45','Guayaba':'#e3857a','Rosa':'#f1c2c8','Rosa Baby':'#f6d3d8','Rosado':'#f1bcc4','Hortensia':'#b7c9e6','Lila':'#c8b7e3','Petróleo':'#1f4e5a','Denim':'#3d5a80'};
-var FAM={'Negro':'Negro','Blanco':'Blanco','Marfil':'Blanco','Crudo':'Blanco','Gris':'Gris','Gris Ratón':'Gris','Silver':'Gris','Azul Navy':'Azul','Azul':'Azul','Azul Claro':'Azul','Azul Grisáceo':'Azul','Celeste':'Azul','Hortensia':'Azul','Petróleo':'Azul','Verde':'Verde','Verde Oliva':'Verde','Verde Army':'Verde','Verde Pino':'Verde','Oliva':'Verde','Menta':'Verde','Beige':'Beige y café','Arena':'Beige y café','Camel':'Beige y café','Taupe':'Beige y café','Café':'Beige y café','Chocolate':'Beige y café','Ocre':'Amarillo y naranja','Mostaza':'Amarillo y naranja','Naranja':'Amarillo y naranja','Terracota':'Amarillo y naranja','Rojo':'Rojo y vino','Vinotinto':'Rojo y vino','Vino':'Rojo y vino','Uva':'Rojo y vino','Guayaba':'Rosa y lila','Rosa':'Rosa y lila','Rosa Baby':'Rosa y lila','Rosado':'Rosa y lila','Lila':'Rosa y lila','Denim':'Denim'};
-var FAMHEX={'Negro':'#111','Blanco':'#fff','Gris':'#9a9a9a','Azul':'#2f5fb3','Verde':'#4f6b3d','Beige y café':'#b8956a','Amarillo y naranja':'#e0962e','Rojo y vino':'#9b1f2e','Rosa y lila':'#eab3c0','Denim':'#3d5a80'};
-PRODUCTS.forEach(function(p,i){
- p.i=i;var n=p.name.toLowerCase();
- p.fam=FAM[p.color]||'Otros';
- p.fit=/skinny/.test(n)?'Skinny':/recto/.test(n)?'Recto':/barrel/.test(n)?'Barrel':/carpintero/.test(n)?'Carpintero':null;
- p.fin=/bordad/.test(n)?'Bordada':/texturizad/.test(n)?'Texturizada':/estampad/.test(n)?'Estampada':/panal/.test(n)?'Panal':/piqu/.test(n)?'Piqué':/algod/.test(n)?'Algodón':null;
- p.isNew=p.id.charAt(0)==='n';
-});
-var S={cat:'Todo',f:{fam:[],fit:[],fin:[]},sort:'rel',q:'',lim:24,ol:null,open:0,idx:0},LISTS={};
-function $(i){return document.getElementById(i)}
-function money(v){return v?'$'+v.toLocaleString('es-CO').replace(/,/g,'.'):'Consultar precio'}
-function wa(p){return 'https://wa.me/573007252054?text='+encodeURIComponent('Hola Cuadrado Store, me interesa la REF '+p.ref+' - '+p.name+' ('+p.color+')'+(p.price?', '+money(p.price):'')+'. ¿Tienen disponibilidad?')}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function card(p,list,k,tag){
- return '<button type="button" class="pc" onclick="openM(\''+list+'\','+k+')" aria-label="'+esc(p.name)+', '+money(p.price)+'">'+
- '<div class="im"><img loading="lazy" src="'+p.imgs[0]+'" alt="">'+(tag?'<span class="tag">'+tag+'</span>':'')+'<span class="qa">Vista rápida</span></div>'+
- '<div class="meta"><div class="nm">'+esc(p.name)+'</div><div class="pr">'+money(p.price)+'</div>'+
- '<div class="sw"><span class="dot" style="background:'+(HEX[p.color]||'#ccc')+'"></span>'+esc(p.color)+' · REF '+p.ref+'</div></div></button>';
-}
-function base(){return S.cat==='Todo'?PRODUCTS:PRODUCTS.filter(function(p){return p.type===S.cat})}
-function filtered(){
- var q=S.q.trim().toLowerCase(),f=S.f;
- var L=base().filter(function(p){
-  if(f.fam.length&&f.fam.indexOf(p.fam)<0)return false;
-  if(f.fit.length&&f.fit.indexOf(p.fit)<0)return false;
-  if(f.fin.length&&f.fin.indexOf(p.fin)<0)return false;
-  if(q&&(p.name+' '+p.color+' '+p.ref+' '+p.type).toLowerCase().indexOf(q)<0)return false;
-  return true});
- L=L.slice();
- if(S.sort==='pa')L.sort(function(a,b){return (a.price||9e9)-(b.price||9e9)||a.i-b.i});
- if(S.sort==='pd')L.sort(function(a,b){return (b.price||0)-(a.price||0)||a.i-b.i});
- if(S.sort==='new')L.sort(function(a,b){return (b.isNew-a.isNew)||(b.ref-a.ref)});
- return L;
-}
-function opts(key,vals,isColor){
- var cur=S.f[key];
- return vals.map(function(v){var on=cur.indexOf(v)>=0;
-  return '<button type="button" class="chip" aria-pressed="'+on+'" onclick="tog(\''+key+'\',\''+v+'\')">'+(isColor?'<span class="dot" style="background:'+(FAMHEX[v]||'#ccc')+'"></span>':'')+v+'</button>'}).join('');
-}
-function uniq(key){var B=base(),o=[];B.forEach(function(p){if(p[key]&&o.indexOf(p[key])<0)o.push(p[key])});return o}
-function render(){
- var B=base();
- $('tabs').innerHTML=CATS.map(function(c){var n=c==='Todo'?PRODUCTS.length:PRODUCTS.filter(function(p){return p.type===c}).length;return '<button type="button" aria-pressed="'+(c===S.cat)+'" onclick="go(\''+c+'\',1)">'+(c==='Mujer'?'Mujer':c)+'<sup>'+n+'</sup></button>'}).join('');
- var famOrder=['Negro','Blanco','Gris','Azul','Verde','Beige y café','Amarillo y naranja','Rojo y vino','Rosa y lila','Denim'];
- var fams=uniq('fam');$('fColor').innerHTML=opts('fam',famOrder.filter(function(x){return fams.indexOf(x)>=0}),true);
- var fits=uniq('fit');$('gFit').style.display=fits.length?'flex':'none';$('fFit').innerHTML=opts('fit',fits);
- var fins=uniq('fin');$('gFin').style.display=fins.length?'flex':'none';$('fFin').innerHTML=opts('fin',fins);
- var nf=S.f.fam.length+S.f.fit.length+S.f.fin.length;$('fcount').textContent=nf?' ('+nf+')':'';
- var L=filtered();LISTS.cat=L;
- $('catT').textContent=TITLE[S.cat];
- $('cnt').textContent=L.length+(L.length===1?' producto':' productos')+(nf||S.q?' · filtrado':'');
- $('grid').innerHTML=L.length?L.slice(0,S.lim).map(function(p,k){return card(p,'cat',k,p.isNew&&NEWIN.indexOf(p.id)>=0?'Nuevo':'')}).join(''):'<div class="empty">No encontramos productos con esos filtros. <button class="chip" onclick="clearF()" style="margin-left:8px">Limpiar filtros</button></div>';
- var shown=Math.min(S.lim,L.length);
- $('more').innerHTML=L.length?'<div style="font-size:12px;color:var(--mut)">Viendo '+shown+' de '+L.length+'</div><div class="prog"><i style="width:'+(100*shown/L.length)+'%"></i></div>'+(shown<L.length?'<button class="btn dark" onclick="S.lim+=24;render()">Ver más</button>':''):'';
-}
-function go(c,stay){S.cat=c;S.f={fam:[],fit:[],fin:[]};S.lim=24;render();if(stay){var y=$('catalogo').getBoundingClientRect().top+scrollY-0;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})}}
-function tog(k,v){var a=S.f[k],i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);S.lim=24;render()}
-function clearF(){S.f={fam:[],fit:[],fin:[]};S.q='';$('q').value='';render()}
-function togglePanel(){var p=$('panel'),o=!p.classList.contains('open');p.classList.toggle('open',o);$('fbtn').setAttribute('aria-expanded',o)}
-function dens(d){var g=$('grid');var on=g.classList.contains(d);g.classList.remove('d2','d6');if(!on)g.classList.add(d)}
-function toggleNav(){$('mnav').classList.toggle('on')}
-function railBy(d){var r=$('newIn');r.scrollBy({left:d*r.clientWidth*.75,behavior:'smooth'})}
-function openM(l,k){S.ol=l;S.open=k;S.idx=0;S.size=null;S.qty=1;renderM();document.body.style.overflow='hidden'}
-function closeM(){$('modal').classList.remove('on');S.ol=null;document.body.style.overflow=''}
-function step(d){var L=LISTS[S.ol];S.open=(S.open+d+L.length)%L.length;S.idx=0;S.size=null;S.qty=1;renderM()}
-function pick(j){S.idx=j;renderM()}
-function renderM(){
- var P=LISTS[S.ol][S.open],i=Math.min(S.idx,P.imgs.length-1);
- var th=P.imgs.map(function(src,j){return '<button type="button" onclick="pick('+j+')" aria-label="Foto '+(j+1)+'" aria-current="'+(j===i)+'"><img src="'+src+'" alt=""></button>'}).join('');
- var brand=P.g==='mujer'?'MB by Juan Cuadrado':(P.g==='nino'?'Panita by Juan Cuadrado':'Juan Cuadrado');
- var chips=[P.fit,P.fin].filter(Boolean).map(function(x){return '<span class="chip" style="cursor:default">'+x+'</span>'}).join('');
- $('modal').innerHTML='<div class="mbox">'+
- '<button type="button" aria-label="Cerrar" onclick="closeM()" class="ic" style="position:absolute;top:8px;right:8px;z-index:3;background:var(--bg)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'+
- '<div class="mgal"><div class="mth">'+th+'</div><div class="mbig"><img src="'+P.imgs[i]+'" alt="'+esc(P.name)+'"></div></div>'+
- '<div class="minfo"><div class="cap" style="color:var(--mut)">'+brand+' / '+TYPE[P.type]+'</div>'+
- '<h3 class="disp" style="font-size:32px;margin:0">'+esc(P.name)+'</h3>'+
- '<div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:26px;font-weight:700">'+money(P.price)+'</span>'+(P.price?'<span style="font-size:12px;color:var(--mut)">COP · precio detal</span>':'')+'</div>'+
- '<div style="display:flex;gap:6px;flex-wrap:wrap">'+chips+'</div>'+
- '<div style="border-top:1px solid var(--line);padding-top:16px;font-size:14px;display:flex;align-items:center;gap:8px"><span class="dot" style="width:14px;height:14px;background:'+(HEX[P.color]||'#ccc')+'"></span><b>Color:</b> '+esc(P.color)+'<span style="margin-left:auto;color:var(--mut)">REF '+P.ref+'</span></div>'+
- '<div><div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="cap">Talla'+(S.size?': '+S.size:'')+'</span><a class="ul" href="'+wa(P)+'" target="_blank" rel="noopener" style="font-size:12px;color:var(--mut)">¿Dudas con tu talla?</a></div>'+
- '<div class="sizes">'+sizesFor(P).map(function(z){return '<button type="button" class="sz" aria-pressed="'+(S.size===z)+'" onclick="pickSize(\''+z+'\')">'+z+'</button>'}).join('')+'</div>'+
- '<div id="szErr" style="display:none;color:#b3261e;font-size:12px;margin-top:8px">Elige una talla para continuar.</div></div>'+
- '<div style="display:flex;gap:10px;align-items:stretch"><div class="qty"><button type="button" aria-label="Menos" onclick="chQty(-1)">−</button><span>'+S.qty+'</span><button type="button" aria-label="Más" onclick="chQty(1)">+</button></div>'+
- '<button type="button" class="btn dark" style="flex:1;height:44px" onclick="addToBag()">Agregar a la bolsa</button></div>'+
- '<a class="btn" href="'+wa(P)+'" target="_blank" rel="noopener" style="height:44px">Preguntar por WhatsApp</a>'+
- '<div style="font-size:13px;line-height:1.6;color:#555">Envíos a toda Colombia. Confirmamos disponibilidad y pago por WhatsApp.</div>'+
- '<div style="display:flex;gap:8px"><button type="button" class="btn" style="flex:1" onclick="step(-1)">← Anterior</button><button type="button" class="btn" style="flex:1" onclick="step(1)">Siguiente →</button></div>'+
- '</div></div>';
- $('modal').classList.add('on');
-}
-document.addEventListener('keydown',function(e){if(!S.ol)return;if(e.key==='Escape')closeM();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-LISTS.newin=NEWIN.map(function(id){return PRODUCTS.filter(function(p){return p.id===id})[0]}).filter(Boolean);
-$('newIn').innerHTML=LISTS.newin.map(function(p,k){return card(p,'newin',k,'Nuevo')}).join('');
-var TEAM=[
- {n:'Marcela',r:'Dueña',img:'images/team/marcela.jpg',w:'Fortaleza',t:'Su momento más difícil fue cuando iban a cerrar la marca. Lo que más le gusta: compartir con un gran equipo de trabajo. Su recuerdo favorito: la primera vez en Colombiamoda.'},
- {n:'Camila',r:'Administradora · 5 años',img:'images/team/camila.jpg',w:'Familia',t:'Lo que más valora es la calidad humana de la empresa. Su recuerdo favorito: el primer Colombiamoda de la marca.'},
- {n:'Hernán',r:'Diseñador · 4 años',img:'images/team/hernan.jpg',w:'Objetiva',t:'Se encarga de toda la parte gráfica. Lo que lo enorgullece: ver cómo creció la producción. Para él, el diseño es la clave de la marca.'},
- {n:'Daniela',r:'Auxiliar contable · 3 años',img:'images/team/daniela.jpg',w:'Bendición',t:'Lo que más le gusta es el ambiente laboral y el trabajo de los empleados en familia. Su recuerdo favorito: el viaje de empresa.'},
- {n:'Edwin',r:'Jefe de bodega · 6 años',img:'images/team/edwin.jpg',w:'Familia',t:'Lo que lo marca: el cariño y el trato diferente. Cada cosa que hacemos, la hacemos con mucho amor.'},
- {n:'Angi',r:'Asesora de ventas · 5 años',img:'images/team/angi.jpg',w:'Familia',t:'Disfruta un ambiente libre, con autonomía y sin presión. Para ella lo especial es la calidad, pensada en lo que el cliente quiere.'},
- {n:'Paula',r:'Vendedora · 4 años',img:'images/team/paula.jpg',w:'Casa y familia',t:'Lo que más le gusta es relacionarse con la gente. Recuerda que al principio no se sentía animada, y una clienta la ayudó a ver que sí era capaz; eso la alentó mucho. En un momento personal difícil, la empresa la acogió y la trató muy bien, y ahí se dio cuenta de lo bonito que es este lugar. Para ella, lo que hace diferente a la marca es el carisma y el sentido de pertenencia, que se nota cada vez que se vende.'},
- {n:'Eliana',r:'Contadora · 6 años',img:'images/team/eliana.jpg',w:'Familia',t:'Le encanta el ambiente de trabajo. Para ella, la dedicación, el trabajo y la felicidad del equipo son un reflejo de la marca.'},
- {n:'Willmar',r:'Bodega · 3 años',w:'Unión',t:'Lo que más le gusta son las personas de la empresa y seguir aprendiendo cosas nuevas. Su recuerdo favorito: el viaje de empresa a México.'}
-];
-var AVC=['#8a5a3c','#5b6438','#3d5a80','#6d1a24','#77706a','#1f4a3a','#b8862f','#2b2723'];
-document.getElementById('team').innerHTML=TEAM.map(function(m,i){
- var ini=m.n.split(' ').map(function(x){return x[0]}).join('').slice(0,2);
- return '<div class="tm"><div class="tph" style="background:'+(m.img?'var(--card)':AVC[i%AVC.length])+'">'+(m.img?'<img loading="lazy" src="'+m.img+'" alt="'+m.n+'">':'<span>'+ini+'</span>')+'</div>'+
- '<div class="tin"><div><div class="nm2">'+m.n+'</div><div class="rl" style="margin-top:4px">'+m.r+'</div></div>'+
- (m.w?'<span class="wd">'+m.w+'</span>':'')+(m.t?'<p>'+m.t+'</p>':'')+'</div></div>'}).join('');
-
-/* sizes */
-function sizesFor(p){
- if(p.type==='Niños'||p.g==='nino')return ['4','6','8','10','12','14','16'];
- if(p.type==='Mujer')return ['6','8','10','12','14'];
- if(p.type==='Jeans'||p.type==='Pantalones'||/pantal|carpintero|jean/i.test(p.name))return ['30','32','34','36','38'];
- return ['S','M','L','XL'];
-}
-/* bag */
-var BAG=[];try{BAG=JSON.parse(localStorage.getItem('jcBag')||'[]')}catch(e){BAG=[]}
-function saveBag(){try{localStorage.setItem('jcBag',JSON.stringify(BAG))}catch(e){}updBagN()}
-function updBagN(){var n=BAG.reduce(function(a,b){return a+b.q},0),el=$('bagN');el.textContent=n;el.style.display=n?'flex':'none'}
-function findP(id){return PRODUCTS.filter(function(p){return p.id===id})[0]}
-function addToBag(){
- var P=LISTS[S.ol][S.open];
- if(!S.size){$('szErr').style.display='block';return}
- var ex=BAG.filter(function(b){return b.id===P.id&&b.s===S.size})[0];
- if(ex)ex.q+=S.qty;else BAG.push({id:P.id,s:S.size,q:S.qty});
- saveBag();closeM();toast('Agregado a tu bolsa · Talla '+S.size);
-}
-function toast(m){var t=$('toast');t.innerHTML='<span>'+m+'</span><button onclick="openBag()" style="background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer">Ver bolsa</button>';t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},3500)}
-function bagTotal(){return BAG.reduce(function(a,b){var p=findP(b.id);return a+(p&&p.price?p.price*b.q:0)},0)}
-function bagQ(i,d){BAG[i].q+=d;if(BAG[i].q<1)BAG.splice(i,1);saveBag();renderBag()}
-function openBag(){$('toast').classList.remove('on');renderBag();$('bag').classList.add('on');document.body.style.overflow='hidden'}
-function closeBag(){$('bag').classList.remove('on');document.body.style.overflow=''}
-function renderBag(){
- var head='<div style="display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)"><div style="font-size:18px;font-weight:600">Tu bolsa</div><button class="ic" aria-label="Cerrar" onclick="closeBag()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1a17" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>';
- if(!BAG.length){$('bagPn').innerHTML=head+'<div style="padding:60px 24px;text-align:center;color:var(--mut);font-size:14px">Tu bolsa está vacía.<br><br><a class="btn dark" href="#catalogo" onclick="closeBag()">Ver colección</a></div>';return}
- var items=BAG.map(function(b,i){var p=findP(b.id);if(!p)return '';
-  return '<div class="bi"><img src="'+p.imgs[0]+'" alt=""><div><div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;line-height:1.35">'+esc(p.name)+'</div><div style="font-size:12px;color:var(--mut);margin:4px 0 10px">'+esc(p.color)+' · Talla '+b.s+' · REF '+p.ref+'</div><div class="qty" style="height:34px"><button aria-label="Quitar uno" onclick="bagQ('+i+',-1)">−</button><span>'+b.q+'</span><button aria-label="Agregar uno" onclick="bagQ('+i+',1)">+</button></div></div><div style="font-weight:700;font-size:14px">'+(p.price?money(p.price*b.q):'Consultar')+'</div></div>'}).join('');
- var foot='<div style="margin-top:auto;padding:20px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px">'+
- '<div style="display:flex;justify-content:space-between;font-size:16px"><span>Total estimado</span><b>'+money(bagTotal())+'</b></div>'+
- '<div style="font-size:12px;color:var(--mut);line-height:1.5">Envío gratis desde $300.000. Paga en línea o envíanos tu pedido por WhatsApp.</div>'+
- '<button class="btn dark" style="height:56px" onclick="openCO()">Pagar en línea</button>'+
- '<a class="btn" style="height:48px;color:#1f7a4d;border-color:#1f7a4d" href="'+bagWa()+'" target="_blank" rel="noopener">Pedir por WhatsApp</a>'+
- '<button class="btn" onclick="BAG=[];saveBag();renderBag()" style="height:40px;font-size:11px">Vaciar bolsa</button></div>';
- $('bagPn').innerHTML=head+'<div style="overflow:auto">'+items+'</div>'+foot;
-}
-function bagWa(){
- var L=['Hola Cuadrado Store, quiero hacer este pedido:',''];
- BAG.forEach(function(b,i){var p=findP(b.id);if(p)L.push((i+1)+'. '+p.name+' ('+p.color+') · REF '+p.ref+' · Talla '+b.s+' · x'+b.q+' · '+(p.price?money(p.price*b.q):'consultar precio'))});
- L.push('','Total estimado: '+money(bagTotal()),'','Mi nombre:','Ciudad de envío:');
- return 'https://wa.me/573007252054?text='+encodeURIComponent(L.join('\n'));
-}
-
-/* checkout (vista previa) */
-var SHIP=[{id:'med',t:'Envío Medellín y área metropolitana',d:'1 a 2 días hábiles',c:12000},{id:'nal',t:'Envío nacional',d:'3 a 5 días hábiles · a cualquier ciudad de Colombia',c:18000},{id:'gua',t:'Recoger en tienda Guatapé',d:'Museo del Zócalo, Local 304 · listo en 24 h',c:0}];
-var FREE=300000;
-var CO={step:1,ship:'nal',pay:'card',d:{}};
-function shipCost(){var t=bagTotal(),o=SHIP.filter(function(x){return x.id===CO.ship})[0];if(!o)return 0;if(o.c&&t>=FREE)return 0;return o.c}
-function openCO(){if(!BAG.length)return;closeBag();CO.step=1;renderCO();$('co').classList.add('on');document.body.style.overflow='hidden';$('co').scrollTop=0}
-function closeCO(){$('co').classList.remove('on');document.body.style.overflow=''}
-function coSummary(){
- var it=BAG.map(function(b){var p=findP(b.id);if(!p)return'';return '<div style="display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px 0"><div style="position:relative"><img src="'+p.imgs[0]+'" alt="" style="width:56px;height:72px;object-fit:cover;mix-blend-mode:multiply;background:var(--bg)"><span style="position:absolute;top:-6px;right:-6px;background:var(--ink);color:var(--bg);font-size:10px;font-weight:700;border-radius:9px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center">'+b.q+'</span></div><div style="font-size:12px;line-height:1.4"><b style="text-transform:uppercase;letter-spacing:.03em">'+esc(p.name)+'</b><br><span style="color:var(--mut)">Talla '+b.s+' · '+esc(p.color)+'</span></div><div style="font-size:13px;font-weight:600">'+money((p.price||0)*b.q)+'</div></div>'}).join('');
- var sc=shipCost(),t=bagTotal();
- return '<div class="cap" style="margin-bottom:12px">Resumen del pedido</div>'+it+
- '<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">'+
- '<div class="sumr"><span>Subtotal</span><span>'+money(t)+'</span></div>'+
- '<div class="sumr"><span>Envío</span><span>'+(CO.step===1&&!CO.ship?'Se calcula en el siguiente paso':(sc?money(sc):'Gratis'))+'</span></div>'+
- (t<FREE?'<div style="font-size:12px;color:var(--acc);padding:4px 0">Te faltan '+money(FREE-t)+' para envío gratis</div>':'<div style="font-size:12px;color:#1f7a4d;padding:4px 0">¡Tienes envío gratis!</div>')+
- '<div class="sumr" style="font-size:18px;font-weight:700;border-top:1px solid var(--line);margin-top:8px;padding-top:14px"><span>Total</span><span>'+money(t+sc)+' <small style="font-size:11px;font-weight:500;color:var(--mut)">COP</small></span></div></div>';
-}
-function coField(id,label,type,ph,full){var v=CO.d[id]||'';return '<label class="fld"'+(full?' style="grid-column:1/-1"':'')+'>'+label+'<input id="f_'+id+'" type="'+type+'" value="'+esc(v)+'" placeholder="'+ph+'" required oninput="CO.d.'+id+'=this.value"></label>'}
-function coNext(){
- if(CO.step===1){var need=['nombre','cel','correo'];if(CO.ship!=='gua')need=need.concat(['depto','ciudad','dir']);
-  for(var i=0;i<need.length;i++){var el=$('f_'+need[i]);if(el&&!el.value.trim()){el.focus();el.style.borderColor='#b3261e';return}}}
- CO.step++;renderCO();$('co').scrollTop=0;
-}
-function renderCO(){
- var st=['Envío','Pago','Confirmación'].map(function(x,i){return (i+1===CO.step?'<b>':'')+(i+1)+'. '+x+(i+1===CO.step?'</b>':'')}).join('<span>→</span>');
- var hd='<div class="demo">Vista previa: así se vería la compra en línea. Los pagos todavía no están activos.</div>'+
- '<div class="cohd wrap"><img src="images/logo.svg" alt="Juan Cuadrado" style="height:34px"><button class="chip" onclick="closeCO()">← Volver a la tienda</button></div>';
- var body='';
- if(CO.step===1){
-  body='<div class="steps">'+st+'</div><h2 style="font-size:26px;font-weight:600;margin:0 0 20px">Datos de contacto</h2>'+
-  '<div class="row2">'+coField('nombre','Nombre completo','text','Ej: Laura Gómez',1)+coField('cel','Celular','tel','300 000 0000')+coField('correo','Correo electrónico','email','tu@correo.com')+'</div>'+
-  '<h2 style="font-size:26px;font-weight:600;margin:36px 0 16px">Método de envío</h2><div style="display:flex;flex-direction:column;gap:8px">'+
-  SHIP.map(function(o){var c=o.c&&bagTotal()<FREE?money(o.c):'Gratis';return '<label class="opt"><input type="radio" name="ship" '+(CO.ship===o.id?'checked':'')+' onchange="CO.ship=\''+o.id+'\';renderCO()"><span class="t">'+o.t+'<small>'+o.d+'</small></span><b style="font-size:14px">'+c+'</b></label>'}).join('')+'</div>'+
-  (CO.ship!=='gua'?'<h2 style="font-size:26px;font-weight:600;margin:36px 0 16px">Dirección de envío</h2><div class="row2">'+
-   '<label class="fld">Departamento<select id="f_depto" onchange="CO.d.depto=this.value"><option value="">Selecciona</option>'+['Antioquia','Atlántico','Bogotá D.C.','Bolívar','Boyacá','Caldas','Cundinamarca','Huila','Meta','Nariño','Norte de Santander','Quindío','Risaralda','Santander','Tolima','Valle del Cauca','Otro'].map(function(x){return '<option'+(CO.d.depto===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label>'+
-   coField('ciudad','Ciudad','text','Ej: Medellín')+coField('dir','Dirección','text','Calle, carrera, número',1)+coField('det','Apto, casa, barrio (opcional)','text','Opcional',1).replace(' required','')+'</div>':'')+
-  '<button class="btn dark" style="width:100%;height:56px;margin-top:32px" onclick="coNext()">Continuar al pago</button>';
- }else if(CO.step===2){
-  var o=SHIP.filter(function(x){return x.id===CO.ship})[0];
-  body='<div class="steps">'+st+'</div>'+
-  '<div style="border:1px solid var(--line);background:#fff;font-size:14px;margin-bottom:32px">'+
-  '<div style="display:flex;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line)"><span style="color:var(--mut);width:80px">Contacto</span><span style="flex:1">'+esc(CO.d.nombre||'')+' · '+esc(CO.d.cel||'')+'</span><button class="ul" style="border:0;background:none;cursor:pointer;font-size:12px" onclick="CO.step=1;renderCO()">Cambiar</button></div>'+
-  '<div style="display:flex;gap:16px;padding:14px 16px"><span style="color:var(--mut);width:80px">Envío</span><span style="flex:1">'+o.t+(CO.ship!=='gua'?'<br><span style="color:var(--mut)">'+esc(CO.d.dir||'')+', '+esc(CO.d.ciudad||'')+', '+esc(CO.d.depto||'')+'</span>':'')+'</span><button class="ul" style="border:0;background:none;cursor:pointer;font-size:12px" onclick="CO.step=1;renderCO()">Cambiar</button></div></div>'+
-  '<h2 style="font-size:26px;font-weight:600;margin:0 0 6px">Pago</h2><div style="font-size:13px;color:var(--mut);margin-bottom:16px">Todas las transacciones son seguras. Pagas en la pasarela de pagos, nunca en esta página.</div><div style="display:flex;flex-direction:column;gap:8px">'+
-  [['card','Tarjeta crédito o débito','Visa, Mastercard, American Express','<span class="pm">VISA</span><span class="pm">MC</span><span class="pm">AMEX</span>'],
-   ['pse','PSE','Débito desde tu cuenta bancaria','<span class="pm">PSE</span>'],
-   ['nequi','Nequi','Paga desde tu app Nequi','<span class="pm">NEQUI</span>'],
-   ['bc','Botón Bancolombia','Paga desde tu cuenta Bancolombia','<span class="pm">BANCOLOMBIA</span>'],
-   ['ce','Contraentrega','Pagas en efectivo al recibir (solo Medellín)','<span class="pm">$</span>']].map(function(m){return '<label class="opt"><input type="radio" name="pay" '+(CO.pay===m[0]?'checked':'')+' onchange="CO.pay=\''+m[0]+'\'"><span class="t">'+m[1]+'<small>'+m[2]+'</small></span><span style="display:flex;gap:4px">'+m[3]+'</span></label>'}).join('')+'</div>'+
-  '<button class="btn dark" style="width:100%;height:56px;margin-top:32px" onclick="coNext()">Pagar '+money(bagTotal()+shipCost())+'</button>'+
-  '<div style="font-size:12px;color:var(--mut);text-align:center;margin-top:12px">Al pagar serás llevado a la pasarela de pagos (por ejemplo Wompi) para completar tu compra.</div>';
- }else{
-  body='<div class="steps">'+st+'</div><div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">'+
-  '<div style="width:56px;height:56px;border-radius:28px;background:#1f7a4d;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg></div>'+
-  '<h2 style="font-size:30px;font-weight:600;margin:0">¡Gracias'+(CO.d.nombre?', '+esc(CO.d.nombre.split(' ')[0]):'')+'!</h2>'+
-  '<div style="font-size:15px;line-height:1.6;color:#4a443f;max-width:520px">Así se vería la confirmación: tu pedido <b>JC-0001</b> fue recibido. Te enviaremos la confirmación al correo y el número de guía por WhatsApp cuando salga tu pedido.</div>'+
-  '<div style="border:1px dashed var(--acc);padding:14px 16px;font-size:13px;color:var(--acc);max-width:520px">Esto es una vista previa: no se hizo ningún cobro. Mientras activamos los pagos, puedes enviarnos este mismo pedido por WhatsApp.</div>'+
-  '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn dark" style="background:#1f7a4d;border-color:#1f7a4d" target="_blank" rel="noopener" href="'+coWa()+'">Enviar pedido por WhatsApp</a><button class="btn" onclick="closeCO()">Volver a la tienda</button></div></div>';
- }
- $('co').innerHTML=hd+'<div class="cog"><div class="cof">'+body+'</div><div class="cos">'+coSummary()+'</div></div>';
-}
-function coWa(){
- var o=SHIP.filter(function(x){return x.id===CO.ship})[0];
- var u=decodeURIComponent(bagWa().split('text=')[1]).split('\n\nTotal')[0];
- var L=[u,'','Envío: '+o.t+(shipCost()?' ('+money(shipCost())+')':' (gratis)'),'Total: '+money(bagTotal()+shipCost()),'','Nombre: '+(CO.d.nombre||''),'Celular: '+(CO.d.cel||'')];
- if(CO.ship!=='gua')L.push('Dirección: '+[CO.d.dir,CO.d.det,CO.d.ciudad,CO.d.depto].filter(Boolean).join(', '));
- return 'https://wa.me/573007252054?text='+encodeURIComponent(L.join('\n'));
-}
-
-function pickSize(sz){S.size=sz;renderM()}
-function chQty(d){S.qty=Math.max(1,S.qty+d);renderM()}
-updBagN();
-
-render();
-</script>
+<script src="/productos.js"></script>
+<script src="/tienda.js"></script>
 </body>
 </html>
