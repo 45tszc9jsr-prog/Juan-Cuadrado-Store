@@ -133,7 +133,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--bg) url("data:im
 
 /* stores */
 .stores{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.store{position:relative;min-height:520px;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;overflow:hidden}
+.store{position:relative;min-height:380px;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;overflow:hidden}
 .store .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#777;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .store>*:not(.ph){position:relative}
 
@@ -142,7 +142,7 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:1000px){
  .wrap{padding-left:16px;padding-right:16px}
  .nav{display:none}.burger{display:inline-flex}
- .hero{grid-template-columns:1fr;height:78vh}.hero>div:nth-child(n+2):not(.txt){display:none}
+ .hero{grid-template-columns:1fr;height:78vh}.hero>div:nth-child(n+2):not(.txt):not(.shade){display:none}
  .tiles{grid-template-columns:repeat(2,1fr)}
  .tile .lb b{font-size:18px}
  .rail{grid-auto-columns:46%}
@@ -392,14 +392,14 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 <section id="tiendas" style="padding-top:88px">
 <div class="wrap" style="margin-bottom:22px"><div class="cap" style="color:var(--mut)">Visítanos</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Nuestras tiendas</h2></div>
 <div class="stores">
-<div class="store"><div class="ph">Foto: sede Medellín</div>
+<div class="store">
 <div class="cap" style="color:#bbb">Sede principal</div>
 <div class="disp" style="font-size:40px;margin:8px 0 12px">Medellín</div>
 <div style="font-size:14px;line-height:1.6;color:#bbb;margin-bottom:6px">Una ciudad con muchas oportunidades a nivel empresarial.</div>
 <div style="font-size:14px;line-height:1.6;color:#ddd;margin-bottom:20px">Cra. 56c #49-54, Oficina 1101 · Edificio Bitania 2, La Candelaria</div>
 <div><a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=Cra.+56c+%2349-54+Edificio+Bitania+2+La+Candelaria+Medell%C3%ADn">Cómo llegar</a></div>
 </div>
-<div class="store" style="background:var(--dark2)"><div class="ph">Foto: almacén Guatapé</div>
+<div class="store" style="background:var(--dark2)">
 <div><span style="background:var(--bg);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.14em;padding:6px 10px;text-transform:uppercase">Primera tienda oficial</span></div>
 <div class="disp" style="font-size:40px;margin:14px 0 12px">Guatapé</div>
 <div style="font-size:14px;line-height:1.6;color:#bbb;margin-bottom:6px">Un centro comercial e histórico nuevo e innovador: el mejor lugar para abrir nuestro primer almacén.</div>
