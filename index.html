@@ -162,8 +162,12 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 .facts>div{background:var(--bg);padding:28px 32px}
 .facts b{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
 .facts span{font-size:14px;line-height:1.6;color:#4a443f}
-.team{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line)}
-.tm{background:var(--bg);padding:28px 24px 30px;display:flex;flex-direction:column;gap:10px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line)}
+.tm{background:var(--bg);display:flex;flex-direction:column}
+.tph{aspect-ratio:4/5;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.tph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.tm:hover .tph img{transform:scale(1.03)}
+.tph span{font-size:56px;font-weight:600;color:var(--bg);opacity:.9}
+.tin{padding:20px 20px 26px;display:flex;flex-direction:column;gap:10px}
 .av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:var(--bg);overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover}
 .tm .rl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
@@ -196,7 +200,7 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:1000px){
  .story{grid-template-columns:1fr}.story .ph{min-height:420px}.story .tx{padding:40px 20px}
  .facts{grid-template-columns:1fr}.facts>div{padding:22px 16px}
- .team{grid-template-columns:repeat(2,1fr)}.tm{padding:22px 16px}
+ .team{grid-template-columns:repeat(2,1fr)}.tin{padding:16px 12px 20px}.tm p{font-size:12.5px}
  .ig{grid-template-columns:repeat(3,1fr)}
 }
 
@@ -249,7 +253,7 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 </div>
 </div>
 </header>
-<div id="mnav"><a href="#catalogo" onclick="go('Polos');toggleNav()">Polos</a><a href="#catalogo" onclick="go('Camisetas');toggleNav()">Camisetas</a><a href="#catalogo" onclick="go('Jeans');toggleNav()">Jeans</a><a href="#catalogo" onclick="go('Pantalones');toggleNav()">Pantalones</a><a href="#catalogo" onclick="go('Mujer');toggleNav()">Mujer</a><a href="#nosotros" onclick="toggleNav()">Nosotros</a><a href="#equipo" onclick="toggleNav()">Equipo</a><a href="#tiendas" onclick="toggleNav()">Tiendas</a></div>
+<div id="mnav"><a href="#catalogo" onclick="go('Polos');toggleNav()">Polos</a><a href="#catalogo" onclick="go('Camisetas');toggleNav()">Camisetas</a><a href="#catalogo" onclick="go('Jeans');toggleNav()">Jeans</a><a href="#catalogo" onclick="go('Pantalones');toggleNav()">Pantalones</a><a href="#catalogo" onclick="go('Mujer');toggleNav()">Mujer</a><a href="#nosotros" onclick="toggleNav()">Nosotros</a><a href="#equipo" onclick="toggleNav()">Nuestro equipo</a><a href="#tiendas" onclick="toggleNav()">Tiendas</a></div>
 
 <main>
 <section class="hero" aria-label="Colección 2026">
@@ -354,7 +358,7 @@ footer a:hover,.ul:hover{text-decoration:underline;text-underline-offset:4px}
 
 <section id="equipo" style="padding-top:88px;scroll-margin-top:64px">
 <div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px">
-<div><div class="cap" style="color:var(--mut)">El equipo</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Una familia detrás de cada prenda</h2></div>
+<div><div class="cap" style="color:var(--mut)">Una familia detrás de cada prenda</div><h2 class="disp" style="font-size:40px;margin:6px 0 0">Conoce a nuestro equipo</h2></div>
 <p style="font-size:15px;color:#4a443f;max-width:420px;margin:0;line-height:1.55">Cuando le preguntamos al equipo qué es Juan Cuadrado, la palabra que más se repitió fue <b>familia</b>.</p>
 </div>
 <div class="team" id="team"></div>
@@ -527,21 +531,22 @@ document.addEventListener('keydown',function(e){if(!S.ol)return;if(e.key==='Esca
 LISTS.newin=NEWIN.map(function(id){return PRODUCTS.filter(function(p){return p.id===id})[0]}).filter(Boolean);
 $('newIn').innerHTML=LISTS.newin.map(function(p,k){return card(p,'newin',k,'Nuevo')}).join('');
 var TEAM=[
- {n:'Marcela',r:'Dueña y fundadora',w:'Fortaleza',t:'Su momento más difícil fue cuando iban a cerrar la marca. Lo que más le gusta: compartir con un gran equipo de trabajo. Su recuerdo favorito: la primera vez en Colombiamoda.'},
- {n:'Camila',r:'Administradora · 5 años',w:'Familia',t:'Lo que más valora es la calidad humana de la empresa. Su recuerdo favorito: el primer Colombiamoda de la marca.'},
+ {n:'Marcela',r:'Dueña y fundadora',img:'images/team/marcela.jpg',w:'Fortaleza',t:'Su momento más difícil fue cuando iban a cerrar la marca. Lo que más le gusta: compartir con un gran equipo de trabajo. Su recuerdo favorito: la primera vez en Colombiamoda.'},
+ {n:'Camila',r:'Administradora · 5 años',img:'images/team/camila.jpg',w:'Familia',t:'Lo que más valora es la calidad humana de la empresa. Su recuerdo favorito: el primer Colombiamoda de la marca.'},
+ {n:'Hernán',r:'Diseñador · 4 años',img:'images/team/hernan.jpg',w:'Objetiva',t:'Se encarga de toda la parte gráfica. Lo que lo enorgullece: ver cómo creció la producción. Para él, el diseño es la clave de la marca.'},
+ {n:'Daniela',r:'Auxiliar contable · 3 años',img:'images/team/daniela.jpg',w:'Bendición',t:'Lo que más le gusta es el ambiente laboral y el trabajo de los empleados en familia. Su recuerdo favorito: el viaje de empresa.'},
+ {n:'Edwin',r:'Jefe de bodega · 6 años',img:'images/team/edwin.jpg',w:'Familia',t:'Llegó en plena pandemia, sin trabajo, y aquí su vida cambió para bien. Lo que lo marca: el cariño y el trato diferente. Cada cosa que hacemos, la hacemos con mucho amor.'},
+ {n:'Angi',r:'Asesora de ventas · 5 años',img:'images/team/angi.jpg',w:'Familia',t:'Disfruta un ambiente libre, con autonomía y sin presión. Para ella lo especial es la calidad, pensada en lo que el cliente quiere.'},
+ {n:'Paula',r:'Vendedora',img:'images/team/paula.jpg',w:'',t:''},
  {n:'Eliana',r:'Contadora · 6 años',w:'Familia',t:'Le encanta el ambiente de trabajo. Para ella, la dedicación, el trabajo y la felicidad del equipo son un reflejo de la marca.'},
- {n:'Daniela',a:'La Negra',r:'Auxiliar contable · 3 años',w:'Bendición',t:'Lo que más le gusta es el ambiente laboral y el trabajo de los empleados en familia. Su recuerdo favorito: el viaje de empresa.'},
- {n:'Ruca',r:'Asesora de ventas · 5 años',w:'Familia',t:'Disfruta un ambiente libre, con autonomía y sin presión. Para ella lo especial es la calidad, pensada en lo que el cliente quiere.'},
- {n:'Hernán',r:'Diseñador · 4 años',w:'Objetiva',t:'Se encarga de toda la parte gráfica. Lo que lo enorgullece: ver cómo creció la producción. Para él, el diseño es la clave de la marca.'},
- {n:'El Negro',r:'Jefe de bodega · 6 años',w:'Familia',t:'Llegó en plena pandemia, sin trabajo, y aquí su vida cambió para bien. Lo que lo marca: el cariño y el trato diferente. Cada cosa que hacemos, la hacemos con mucho amor.'},
- {n:'Will',r:'Bodega · 3 años',w:'Unión',t:'Lo que más le gusta son las personas de la empresa y seguir aprendiendo cosas nuevas. Su recuerdo favorito: el viaje de empresa a México.'}
+ {n:'William',r:'Bodega · 3 años',w:'Unión',t:'Lo que más le gusta son las personas de la empresa y seguir aprendiendo cosas nuevas. Su recuerdo favorito: el viaje de empresa a México.'}
 ];
 var AVC=['#8a5a3c','#5b6438','#3d5a80','#6d1a24','#77706a','#1f4a3a','#b8862f','#2b2723'];
 document.getElementById('team').innerHTML=TEAM.map(function(m,i){
  var ini=m.n.split(' ').map(function(x){return x[0]}).join('').slice(0,2);
- return '<div class="tm"><div class="av" style="background:'+AVC[i%AVC.length]+'">'+(m.img?'<img src="'+m.img+'" alt="">':ini)+'</div>'+
- '<div><div class="nm2">'+m.n+(m.a?' <span style="font-size:14px;color:var(--mut);font-weight:500">· '+m.a+'</span>':'')+'</div><div class="rl" style="margin-top:4px">'+m.r+'</div></div>'+
- '<span class="wd">'+m.w+'</span><p>'+m.t+'</p></div>'}).join('');
+ return '<div class="tm"><div class="tph" style="background:'+(m.img?'var(--card)':AVC[i%AVC.length])+'">'+(m.img?'<img loading="lazy" src="'+m.img+'" alt="'+m.n+'">':'<span>'+ini+'</span>')+'</div>'+
+ '<div class="tin"><div><div class="nm2">'+m.n+'</div><div class="rl" style="margin-top:4px">'+m.r+'</div></div>'+
+ (m.w?'<span class="wd">'+m.w+'</span>':'')+(m.t?'<p>'+m.t+'</p>':'')+'</div></div>'}).join('');
 
 /* sizes */
 function sizesFor(p){
